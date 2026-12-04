@@ -1,0 +1,72 @@
+<?php
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DivisiController;
+use App\Http\Controllers\HeaderController;
+use App\Http\Controllers\JabatanController;
+use App\Http\Controllers\PengurusController;
+use App\Http\Controllers\ProgramStudiController;
+use App\Http\Controllers\UserController;
+use App\Models\Pengurus;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use Illuminate\View\View;
+
+// LOGIN
+Route::get('/login', [AuthController::class, 'index'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
+Route::get('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');   
+ 
+Route::group(['middleware' => ['auth', 'check_role:admin,petugas']], function(){
+Route::get('/dashboard', function () { return view('dashboard');})->name('dashboard');});
+Route::get('/profil', function () { return view('admin.profil.index');})->name('profil');
+// DATA USER
+Route::group(['middleware' => ['auth', 'check_role:admin']], function(){
+Route::get('/user', [UserController::class, 'index'])->name('user.index');
+Route::get('/user/create', [UserController::class, 'create'])->name('user.create');
+Route::post('/user', [UserController::class, 'store'])->name('user.store');
+Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name('user.edit');
+Route::put('/user/{id}', [UserController::class, 'update'])->name('user.update');
+Route::delete('/user/{id}', [UserController::class, 'destroy'])->name('user.destroy');});
+// DIVISI
+Route::get('/divisi', [DivisiController::class, 'index'])->name('divisi.index');
+Route::post('/divisi', [DivisiController::class, 'store'])->name('divisi.store');
+Route::get('/divisi/create',[DivisiController::class, 'create'])->name('divisi.create');
+Route::get('/divisi/{id}/edit', [DivisiController::class, 'edit'])->name('divisi.edit');
+Route::put('/divisi/{id}', [DivisiController::class, 'update'])->name('divisi.update');
+Route::delete('/divisi/{id}', [DivisiController::class, 'destroy'])->name('divisi.destroy');
+// PROGRAM STUDI 
+Route::get('/programstudi', [ProgramStudiController::class, 'index'])->name('programstudi.index');
+Route::post('/programstudi', [ProgramStudiController::class,'store'])->name('programstudi.store');
+Route::get('/programstudi/create', [ProgramStudiController::class, 'create'])->name('programstudi.create');
+Route::get('/programstudi/{id}/edit', [ProgramStudiController::class, 'edit'])->name('programstudi.edit');
+Route::put('/programstudi/{id}', [ProgramStudiController::class, 'update'])->name('programstudi.update');
+Route::delete('/programstudi/{id}', [ProgramStudiController::class,'destroy'])->name('programstudi.destroy');
+// JABATAN
+Route::get('/jabatan', [JabatanController::class, 'index'])->name('jabatan.index');
+Route::post('/jabatan', [JabatanController::class,'store'])->name('jabatan.store');
+Route::get('/jabatan/create', [JabatanController::class, 'create'])->name('jabatan.create');
+Route::get('/jabatan/{id}/edit', [JabatanController::class, 'edit'])->name('jabatan.edit');
+Route::put('/jabatan/{id}', [JabatanController::class, 'update'])->name('jabatan.update');
+Route::delete('/jabatan/{id}', [JabatanController::class,'destroy'])->name('jabatan.destroy');
+// PENGURUS
+Route::get('/pengurus', [PengurusController::class,'index'])->name('pengurus.index');
+Route::post('/pengurus', [PengurusController::class, 'store'])->name('pengurus.store');
+Route::get('/pengurus/create', [PengurusController::class, 'create'])->name('pengurus.create');
+Route::get('/pengurus/{id}/edit', [PengurusController::class, 'edit'])->name('pengurus.edit');
+Route::put('/pengurus/{id}', [PengurusController::class, 'update'])->name('pengurus.update');
+Route::delete('/pengurus/{id}', [PengurusController::class,'destroy'])->name('pengurus.destroy');
+// Route::get('/pengurus/detail/{id}', function ($id) {return view('admin.profil.detail');})->name('pengurus.detail');
+
+// FRONTEND
+Route::get('/', function () {return view('frontend.index');})->name('beranda');
+Route::get('/tentang_kami', function () {return view('frontend.tentang_kami');})->name('tentang_kami');
+Route::get('/program_kerja', function () {return view('frontend.program_kerja');})->name('program_kerja');
+Route::get('/kontak', function () {return view('frontend.kontak');})->name('kontak');
+Route::get('/visi_misi', function () {return view('frontend.visi_misi');})->name('visi_misi');
+
+Route::get('/header', [HeaderController::class, 'index'])->name('header.index');
+Route::post('/header', [HeaderController::class, 'store'])->name('header.store');
+Route::get('/header/create', [HeaderController::class, 'create'])->name('header.create');
+Route::get('/header/{id}/edit', [HeaderController::class, 'edit'])->name('header.edit');
+Route::put('/header/{id}', [HeaderController::class, 'update'])->name('header.update');
+Route::delete('/header/{id}', [HeaderController::class, 'destroy'])->name('header.destroy');

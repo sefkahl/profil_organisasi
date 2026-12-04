@@ -1,0 +1,9 @@
+  =>  Template Name    : Aurelia FC - Football Club Website Template Free
+
+  =>  Template Link    : https://htmlcodex.com/football-club-website-template-free
+
+  =>  Template License : https://htmlcodex.com/license (or read the LICENSE.txt file)
+
+  =>  Template Author  : HTML Codex
+
+  =>  Author Website   : https://htmlcodex.com
