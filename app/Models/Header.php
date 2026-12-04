@@ -8,7 +8,7 @@ class Header extends Model
 {
     protected $table = 'tbl_header';
     protected $fillable = [
-        'nama_organisai',
+        'nama_organisasi',
         'nama_universitas',
         'judul_header',
         'deskripsi_header',
