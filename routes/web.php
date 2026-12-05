@@ -1,10 +1,13 @@
 <?php
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\HeaderController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JabatanController;
 use App\Http\Controllers\PengurusController;
+use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\ProgramKerjaController;
 use App\Http\Controllers\ProgramStudiController;
 use App\Http\Controllers\UserController;
 use App\Models\Pengurus;
@@ -71,3 +74,27 @@ Route::get('/tentang_kami', function () {return view('frontend.tentang_kami');})
 Route::get('/program_kerja', function () {return view('frontend.program_kerja');})->name('program_kerja');
 Route::get('/kontak', function () {return view('frontend.kontak');})->name('kontak');
 Route::get('/visi_misi', function () {return view('frontend.visi_misi');})->name('visi_misi');
+
+Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
+Route::post('/berita', [BeritaController::class, 'store'])->name('berita.store');
+Route::get('/berita/create', [BeritaController::class, 'create'])->name('berita.create');
+Route::get('/berita/{id}/edit', [BeritaController::class, 'edit'])->name('berita.edit');
+Route::put('/berita/{id}', [BeritaController::class, 'update'])->name('berita.update');
+Route::delete('/berita/{id}', [BeritaController::class, 'delete'])->name('berita.delete');
+
+Route::get('/profil-organisasi', [ProfilController::class,'index'])->name('profil-organisasi.index');
+Route::post('/profil-organisasi', [ProfilController::class, 'store'])->name('profil-organisasi.store');
+Route::get('/profil-organisasi/create', [ProfilController::class, 'create'])->name('profil-organisasi.create');
+Route::get('/profil-organisasi/{id}/edit', [ProfilController::class, 'edit'])->name('profil-organisasi.edit');
+Route::put('/profil-organisasi/{id}', [ProfilController::class, 'update'])->name('profil-organisasi.update');
+Route::delete('/profil-organisasi/{id}', [ProfilController::class, 'delete'])->name('profil-organisasi.delete');
+
+Route::get('/program-kerja', [ProgramKerjaController::class,'index'])->name('program-kerja.index');
+Route::post('/program-kerja', [ProgramKerjaController::class, 'store'])->name('program-kerja.store');
+Route::get('/program-kerja/create', [ProgramKerjaController::class, 'create'])->name('program-kerja.create');
+Route::get('/program-kerja/{id}/edit', [ProgramKerjaController::class, 'edit'])->name('program-kerja.edit');
+Route::put('/program-kerja/{id}', [ProgramKerjaController::class, 'update'])->name('program-kerja.update');
+Route::delete('/program-kerja/{id}', [ProgramKerjaController::class, 'delete'])->name('program-kerja.delete');
+
+
+
