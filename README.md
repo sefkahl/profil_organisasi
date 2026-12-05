@@ -1,4 +1,4 @@
-# 🚀 SISTEM INFORMASI HMP
+# 🚀 SISTEM INFORMASI 
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=24&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Welcome+to+Sistem+Informasi+HMP;Organization+Management+System;Built+with+Laravel+12" alt="Typing SVG">
