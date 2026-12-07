@@ -9,11 +9,11 @@ class ProgramKerjaController extends Controller
 {
    public function index() {
       $program_kerja = ProgramKerja::all();
-      return view('admin.program_kerja.index', compact('program_kerja'));
+      return view('admin.program-kerja.index', compact('program_kerja'));
    }
 
    public function create() {
-      return view('admin.program_kerja.create');
+      return view('admin.program-kerja.create');
    }
 
    public function store(Request $request){
@@ -49,7 +49,7 @@ class ProgramKerjaController extends Controller
 
    public function edit($id){
       $program_kerja = ProgramKerja::findOrFail($id);
-      return view('admin.program_kerja.edit', compact('program_kerja'));
+      return view('admin.program-kerja.edit', compact('program_kerja'));
    }
 
    public function update(Request $request,$id){

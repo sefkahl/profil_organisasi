@@ -1,49 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-   <meta charset="utf-8">
-   <title>HMP KA UIM</title>
-   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-   <meta content="" name="keywords">
-   <meta content="" name="description">
-   <link href="{{ asset('panel/img/favicon.ico') }}" rel="icon">
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Nunito&family=Raleway:wght@700&display=swap" rel="stylesheet">
-   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-   <link href="lib/animate/animate.min.css" rel="stylesheet">
-   <link href="{{asset ('panel/css/bootstrap.min.css')}}" rel="stylesheet">
-    <link href="{{asset ('panel/css/style.css')}}" rel="stylesheet">
-</head>
-<body>
-    <div id="spinner" class="show bg-dark position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
-    </div>
-    
-   @include('frontend.navbar')
+@extends('frontend.main')
+@section('content')
 
     <div class="container-fluid p-0 mb-5 wow fadeIn" data-wow-delay="0.1s">
         <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
             <div class="carousel-inner rounded">
                <div class="carousel-item active">
-                  @if ($pengurus->isNotEmpty())
-                    <img class="w-100" src="{{ asset('storage/' . $header->first()->gambar_header) }}" alt="Foto">
-                    @endif
+                    @if ($header)
+                    <img class="w-100" src="{{ asset('storage/' . $header->gambar_header) }}" alt="Foto">
+                @endif
                   <div class="carousel-caption d-flex align-items-center justify-content-center">
                               <div class="caption-text d-inline rounded m-4 p-4 m-lg-5 p-lg-5">
                                  <h2 class="text-success animated slideInDown mb-4">WELCOME TO WEBSITE</h2>
-                                 <h1 class="display-4 mb-4 text-white animated slideInDown"> {{ $header->judul_header }}</h1>
-                                 <p class="fs-1 text-warning mb-5 animated slideInDown">{{ $header->nama_universitas }}</p>
+                                 <h1 class="display-4 mb-4 text-white animated slideInDown"> {{ $header->judul_header ?? '' }}</h1>
+                                 <p class="fs-1 text-warning mb-5 animated slideInDown">{{ $header->nama_universitas ??'' }}</p>
                                  <a href="" class="btn btn-primary py-3 px-5 animated slideInDown">Read More</a>
                               </div>
                     </div>
                 </div>
                 <div class="carousel-item">
-                     @if ($pengurus->isNotEmpty())
-                    <img class="w-100" src="{{ asset('storage/' . $header->first()->gambar_header) }}" alt="Image">
-                     @endif
+                          @if ($header)
+                    <img class="w-100" src="{{ asset('storage/' . $header->gambar_header) }}" alt="Image">
+                @endif
                     <div class="carousel-caption d-flex align-items-center justify-content-center">
                         <div class="caption-text d-inline rounded m-4 p-4 m-lg-5 p-lg-5">
                             <h2 class="text-primary animated slideInDown">The Lions Are Ready</h2>  
@@ -71,86 +48,12 @@
 
 
     <!-- Match Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="bg-secondary rounded p-5">
-                <h1 class="display-5 text-center">UEFA Champions League</h1>
-                <p class="text-center fs-3 mb-4">(Group Stage)</p>
-                <div id="match-countdown" class="d-flex justify-content-center mb-4"></div>
-                <div class="text-center w-100 ps-4">
-                    <div class="d-flex align-items-center justify-content-around mb-4">
-                        <div class="text-center">
-                            <img class="img-fluid rounded mb-3" height="100" src="img/logo-1.png" alt="">
-                            <h5>Aurelia FC</h5>
-                        </div>
-                        <div class="bg-primary text-white rounded py-2 py-md-3 px-3 px-md-4">VS</div>
-                        <div class="text-center">
-                            <img class="img-fluid rounded mb-3" height="100" src="img/logo-2.png" alt="">
-                            <h5>Valencia CF</h5>
-                        </div>
-                    </div>
-                    <p class="mb-0">January 01, 2045 - 3:30 AM GMT+0</p>
-                    <p>Aurelia Grand Stadium</p>
-                    <a class="btn btn-primary py-2 px-4" href="">Get Match Tickets</a>
-                </div>
-            </div>
-        </div>
-    </div>
+   
     <!-- Match End -->
 
 
     <!-- Highlight Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
-                <p class="d-inline-block bg-secondary rounded text-primary py-2 px-3 mb-3">Highlights</p>
-                <h1 class="display-5">Relive the Moments That Matter</h1>
-            </div>
-            <div class="row g-4">
-                <div class="col-lg-3 col-md-6 wow fadeIn" data-wow-delay="0.1s">
-                    <div class="highlight-item position-relative overflow-hidden rounded mb-2">
-                        <img class="img-fluid w-100" src="img/highlight-1.jpg" alt="">
-                        <a class="highlight-overlay text-decoration-none" href="">
-                            <small>January 01, 2045</small>
-                            <h4 class="lh-base text-white mb-3">A Dramatic Night in Madrid</h4>
-                            <span class="btn btn-square btn-primary"><i class="fa fa-arrow-right"></i></span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeIn" data-wow-delay="0.3s">
-                    <div class="highlight-item position-relative overflow-hidden rounded mb-2">
-                        <img class="img-fluid w-100" src="img/highlight-2.jpg" alt="">
-                        <a class="highlight-overlay text-decoration-none" href="">
-                            <small>January 01, 2045</small>
-                            <h4 class="lh-base text-white mb-3">Three Goals. Three Points.</h4>
-                            <span class="btn btn-square btn-primary"><i class="fa fa-arrow-right"></i></span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeIn" data-wow-delay="0.5s">
-                    <div class="highlight-item position-relative overflow-hidden rounded mb-2">
-                        <img class="img-fluid w-100" src="img/highlight-3.jpg" alt="">
-                        <a class="highlight-overlay text-decoration-none" href="">
-                            <small>January 01, 2045</small>
-                            <h4 class="lh-base text-white mb-3">The Lions Roar at Home</h4>
-                            <span class="btn btn-square btn-primary"><i class="fa fa-arrow-right"></i></span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 wow fadeIn" data-wow-delay="0.7s">
-                    <div class="highlight-item position-relative overflow-hidden rounded mb-2">
-                        <img class="img-fluid w-100" src="img/highlight-4.jpg" alt="">
-                        <a class="highlight-overlay text-decoration-none" href="">
-                            <small>January 01, 2045</small>
-                            <h4 class="lh-base text-white mb-3">A Stunning European Comeback</h4>
-                            <span class="btn btn-square btn-primary"><i class="fa fa-arrow-right"></i></span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Highlight End -->
+   
 
 
     <!-- About Start -->
@@ -161,7 +64,7 @@
                     <img class="img-fluid w-100 h-100 rounded" src="img/about.jpg" alt="">
                 </div>
                 <div class="col-lg-6 wow fadeIn" data-wow-delay="0.2s">
-                    <h6 class="d-inline-block bg-secondary rounded text-primary py-2 px-3 mb-3">About Us</h6>
+                    <h6 class="d-inline-block bg-secondary rounded text-primary py-2 px-3 mb-3">Tentang Kami</h6>
                     <h1 class="display-5">More Than a Football Club</h1>
                     <p class="fs-4 text-muted mb-4">Founded in 1912</p>
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc in vulputate turpis, ut rhoncus odio. Donec tellus dolor, finibus eu vulputate ut, finibus eu nisi. Mauris id urna varius, dapibus libero et, mattis nisi. Aliquam laoreet, elit rhoncus malesuada dapibus, tortor metus efficitur quam, viverra fermentum est est egestas nisi.</p>
@@ -481,17 +384,4 @@
             </div>
         </div>
     </div>
-            @include('frontend.footer')
-    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{asset('panel/lib/wow/wow.min.js')}}"></script>
-    <script src="{{asset('panel/lib/easing/easing.min.js')}}"></script>
-    <script src="{{asset('panel/lib/waypoints/waypoints.min.js')}}"></script>
-    <script src="{{asset('panel/lib/countdown/jquery.countdown.min.js')}}"></script>
-    <script src="{{asset ('panel/js/main.js')}}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
+           @endsection

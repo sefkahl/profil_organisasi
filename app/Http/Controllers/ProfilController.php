@@ -73,7 +73,7 @@ class ProfilController extends Controller
          ->with('error', 'Data Gagal Di Perbarui')->withInput();
       }
    }
-   public function delete($id){
+   public function destroy($id){
 
       try {
          $profil = Profil::findOrFail($id);

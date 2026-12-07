@@ -72,7 +72,7 @@ body {
 
 .navbar .navbar-nav .nav-link {
     margin-right: 30px;
-    padding: 40px 0;
+    padding: 25px 0;
     color: var(--bs-white);
     font-size: 18px;
     outline: none;

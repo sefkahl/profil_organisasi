@@ -4,12 +4,14 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Gate;
 
 use App\Models\Header;
 use App\Models\Pengurus;
 use App\Models\Divisi;
 use App\Models\Jabatan;
 use App\Models\ProgramStudi;
+use App\Models\ProgramKerja;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,11 +23,26 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::share([
-            'header'   => Header::where('status', 'Aktif')->first(),
+            'header' => Header::first(),
             'pengurus' => Pengurus::all(),
             'divisi'   => Divisi::all(),
             'jabatan'  => Jabatan::all(),
             'prodi'    => ProgramStudi::all(),
+            'proker' => ProgramKerja::all(),
         ]);
+
+        Gate::before(function ($user, $ability) {
+
+            // Periksa role_id pengguna
+            if (!$user->role_id || !$user->roleData) {
+                return false;
+            }
+
+            // Periksa permission berdasarkan Role
+            return $user->roleData->permissions()
+                ->where('nama_permission', $ability)
+                ->where('aksi', 'view')
+                ->exists();
+        });
     }
 }

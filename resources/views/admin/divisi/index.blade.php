@@ -23,7 +23,7 @@
                      <td class="text-center">{{ $key + 1 }}</td>
                      <td>{{ $item->nama_divisi }}</td>
                      <td>
-                        {{ Str::limit($item->deskripsi, 30, '...') }}
+                        {{ Str::limit($item->deskripsi,x 30, '...') }}
 
                         @if(strlen($item->deskripsi) > 30)
                         <a href="#" data-toggle="modal"

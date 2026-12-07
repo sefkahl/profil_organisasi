@@ -47,7 +47,7 @@
 
                      <td class="text-center">
                         @if ($item->gambar_header)
-                        <img src="{{ asset('storage/' . $item->gambar_header) }}" width="70" height="60" class="rounded" alt="Header">
+                        <img src="{{ asset('storage/' . $item->gambar_header) }}" width="30" height="30" class="rounded" alt="Header">
                         @else
                         <span class="text-muted">Tidak ada gambar</span>
                         @endif
@@ -55,7 +55,7 @@
 
                      <td class="text-center">
                         @if ($item->gambar_profil)
-                        <img src="{{ asset('storage/' . $item->gambar_profil) }}" width="70" height="60" class="rounded" alt="Profil">
+                        <img src="{{ asset('storage/' . $item->gambar_profil) }}" width="30" height="30" class="rounded" alt="Profil">
                         @else
                         <span class="text-muted">Tidak ada gambar</span>
                         @endif

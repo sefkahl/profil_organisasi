@@ -2,7 +2,7 @@
 @section('title', 'Data Pengurus')
 @section('content')
 <div class="container-fluid">
-   <div class="col-md-12">
+   <div class="col-lg-12">
       <div class="card">
          <div class="card-header">
             <a href="{{ route('pengurus.create') }}" class="btn btn-success"> <i class="fas fa-plus-circle"></i> Tambah </a>
@@ -12,9 +12,9 @@
                <thead>
                   <tr>
                      <th width="7%" class="text-center">No</th>
+                      <th>Foto</th>
                      <th>Nama Pengurus</th>
                      <th>NIM</th>
-                     <th>Foto</th>
                      <th>Prodi</th>
                      <th>Divisi</th>
                      <th>Jabatan</th>
@@ -26,16 +26,18 @@
                <tbody>
                   @forelse ($pengurus as $key => $item)
                   <tr>
+                     
                      <td class="text-center">{{ $key + 1 }}</td>
-                     <td>{{ $item->nama_lengkap }}</td>
-                     <td>{{ $item->nim }}</td>
-                     <td class="text-center">
+                      <td class="text-center">
                         @if ($item->foto)
-                        <img src="{{ asset('storage/' . $item->foto) }}" width="60" height="60" class="rounded-circle">
+                        <img src="{{ asset('storage/' . $item->foto) }}" width="30" height="30" class="rounded-circle">
                         @else
                         <span class="text-muted">Tidak ada foto</span>
                         @endif
                      </td>
+                     <td>{{ $item->nama_lengkap }}</td>
+                     <td>{{ $item->nim }}</td>
+                    
                      <td>{{ $item->programStudi->program_studi ?? '-' }}</td>
                      <td>{{ $item->divisi->nama_divisi ?? '-' }}</td>
                      <td>{{ $item->jabatan->nama_jabatan ?? '-' }}</td>

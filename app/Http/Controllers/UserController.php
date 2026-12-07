@@ -1,23 +1,30 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
-{
-    public function index()
-    {
-        $user = User::all();
-        return view('admin.user.index', compact('user'));
-    }
 
-    public function create()
-    {
-        return view('admin.user.create');
-    }
+{
+   public function index()
+{
+    $user = User::with('roleData')
+        ->where('role_id', '!=', 6)
+        ->get();
+
+    return view('admin.user.index', compact('user'));
+}
+
+   public function create()
+{
+    $roles = Role::where('id', '!=', 6)
+        ->orderBy('nama_role', 'asc')
+        ->get();
+
+    return view('admin.user.create', compact('roles'));
+}
 
     public function store(Request $request)
     {
@@ -25,7 +32,7 @@ class UserController extends Controller
             'username' => 'required',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:4|confirmed',
-            'role' => 'required|in:admin,petugas',
+            'role_id' => 'required|exists:roles,id',
         ], [
             'username.required' => 'Username wajib diisi!',
             'email.required' => 'Email wajib diisi!',
@@ -34,8 +41,8 @@ class UserController extends Controller
             'password.required' => 'Password wajib diisi!',
             'password.min' => 'Password minimal 4 karakter!',
             'password.confirmed' => 'Konfirmasi password tidak cocok!',
-            'role.required' => 'Role wajib dipilih!',
-            'role.in' => 'Role tidak valid!',
+            'role_id.required' => 'Role wajib dipilih!',
+            'role_id.exists' => 'Role tidak valid!',
         ]);
 
         try {
@@ -43,11 +50,12 @@ class UserController extends Controller
                 'username' => $request->username,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'role' => $request->role,
+                'role_id' => $request->role_id,
+                'status' => 'aktif',
             ]);
 
             return redirect()->route('user.index')
-                ->with('success', 'User Berhasil Ditambahkan');
+                ->with('success', 'User Berhasil Ditambahkan!');
 
         } catch (\Exception $e) {
             return redirect()->back()
@@ -56,59 +64,74 @@ class UserController extends Controller
         }
     }
 
-    public function edit($id)
-    {
-        $user = User::findOrFail($id);
-        return view('admin.user.edit', compact('user'));
-    }
+   public function edit($id)
+{
+    $user = User::findOrFail($id);
+
+    $roles = Role::where('id', '!=', 6)
+        ->orderBy('nama_role', 'asc')
+        ->get();
+
+    return view('admin.user.edit', compact('user', 'roles'));
+}
 
     public function update(Request $request, $id)
     {
         $request->validate([
             'username' => 'required',
             'email' => 'required|email|unique:users,email,' . $id,
-            'role' => 'required|in:admin,petugas',
-            'password_lama' => 'nullable',
-            'password_confirmation' => 'nullable',
+            'role_id' => 'required|exists:roles,id',
+
+            'password_lama' => 'nullable|required_with:password,password_confirmation',
+            'password' => 'nullable|required_with:password_lama,password_confirmation|min:4|confirmed',
+            'password_confirmation' => 'nullable|required_with:password,password_lama',
+
         ], [
             'username.required' => 'Username wajib diisi!',
             'email.required' => 'Email wajib diisi!',
             'email.email' => 'Format email tidak valid!',
             'email.unique' => 'Email sudah digunakan!',
-            'role.required' => 'Role wajib dipilih!',
-            'role.in' => 'Role tidak valid!',
+            'role_id.required' => 'Role wajib dipilih!',
+            'role_id.exists' => 'Role tidak valid!',
+
+            'password_lama.required_with' => 'Password lama wajib diisi!',
+            'password.required_with' => 'Password baru wajib diisi!',
+            'password.min' => 'Password baru minimal 4 karakter!',
+            'password.confirmed' => 'Konfirmasi password baru tidak cocok!',
+            'password_confirmation.required_with' => 'Konfirmasi password wajib diisi!',
         ]);
 
         try {
             $user = User::findOrFail($id);
 
-            // Pemeriksaan password jika salah satu kolom diisi
-            if ($request->filled('password_lama') || $request->filled('password_confirmation')) {
-
-                if (!$request->filled('password_lama') || !$request->filled('password_confirmation')) {
-                    return redirect()->back()
-                        ->with('error', 'Isi kedua kolom password!')
-                        ->withInput();
-                }
+            // Periksa password lama
+            if ($request->filled('password')) {
 
                 if (!Hash::check($request->password_lama, $user->password)) {
                     return redirect()->back()
-                        ->with('error', 'Password lama tidak sesuai!')
-                        ->withInput();
-                }
-
-                if (!Hash::check($request->password_confirmation, $user->password)) {
-                    return redirect()->back()
-                        ->with('error', 'Konfirmasi password tidak sesuai!')
-                        ->withInput();
+                        ->withErrors([
+                            'password_lama' => 'Password lama tidak sesuai!'
+                        ])
+                        ->withInput($request->except([
+                            'password',
+                            'password_lama',
+                            'password_confirmation'
+                        ]));
                 }
             }
 
-            $user->update([
+            $data = [
                 'username' => $request->username,
                 'email' => $request->email,
-                'role' => $request->role,
-            ]);
+                'role_id' => $request->role_id,
+            ];
+
+            // Simpan password baru jika diisi
+            if ($request->filled('password')) {
+                $data['password'] = Hash::make($request->password);
+            }
+
+            $user->update($data);
 
             return redirect()->route('user.index')
                 ->with('success', 'Data User Berhasil Diupdate!');
@@ -116,7 +139,11 @@ class UserController extends Controller
         } catch (\Exception $e) {
             return redirect()->back()
                 ->with('error', 'Data User Gagal Diupdate!')
-                ->withInput();
+                ->withInput($request->except([
+                    'password',
+                    'password_lama',
+                    'password_confirmation'
+                ]));
         }
     }
 
@@ -133,7 +160,7 @@ class UserController extends Controller
             $user->delete();
 
             return redirect()->route('user.index')
-                ->with('success', 'Data User Berhasil Dihapus');
+                ->with('success', 'Data User Berhasil Dihapus!');
 
         } catch (\Exception $e) {
             return redirect()->back()

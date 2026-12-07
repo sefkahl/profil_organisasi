@@ -1,4 +1,3 @@
-
 @extends('layouts.master')
 @section('title', 'Data User')
 @section('content')
@@ -6,9 +5,7 @@
    <div class="col-md-12">
       <div class="card">
          <div class="card-header">
-            <a href="{{ route('user.create') }}" class="btn btn-success">
-               <i class="fas fa-plus-circle"></i> Tambah
-            </a>
+            <a href="{{ route('user.create') }}" class="btn btn-success"> <i class="fas fa-plus-circle"></i> Tambah</a>
          </div>
          <div class="card-body">
             <table id="example1" class="table table-bordered table-hover">
@@ -28,33 +25,23 @@
                      <td>{{ $item->username }}</td>
                      <td>{{ $item->email }}</td>
                      <td>
-                        @if($item->role == 'admin')
-                           <span class="badge badge-primary">Admin</span>
+                        @if($item->roleData)
+                        <span class="badge badge-primary"> {{ $item->roleData->nama_role }}</span>
                         @else
-                           <span class="badge badge-info">Petugas</span>
+                        <span class="badge badge-secondary">Belum ada role </span>
                         @endif
                      </td>
-                     <td class="text-center">
-                        <a href="{{ route('user.edit', $item->id) }}" class="btn btn-warning">
-                           <i class="fas fa-edit"></i>
-                        </a>
-
+                     <td class="text-center"><a href="{{ route('user.edit', $item->id) }}" class="btn btn-warning"><i class="fas fa-edit"></i> </a>
                         <form action="{{ route('user.destroy', $item->id) }}" method="POST" class="d-inline form-hapus">
                            @csrf
                            @method('DELETE')
-                           <button type="button" class="btn btn-danger btn-hapus"
-                              data-jenis="User"
-                              data-nama="{{ $item->username }}">
-                              <i class="fas fa-trash"></i>
-                           </button>
+                           <button type="button" class="btn btn-danger btn-hapus"data-jenis="User" data-nama="{{ $item->username }}"><i class="fas fa-trash"></i></button>
                         </form>
                      </td>
                   </tr>
                   @empty
                   <tr>
-                     <td colspan="5" class="text-center">
-                        Belum ada data user
-                     </td>
+                     <td colspan="5" class="text-center">Belum ada data user</td>
                   </tr>
                   @endforelse
                </tbody>

@@ -2,164 +2,141 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Header;
+use App\Models\Pengurus;
+use App\Models\ProgramStudi;
+use App\Models\Divisi;
+use App\Models\Jabatan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
-class HeaderController extends Controller
+class PengurusController extends Controller
 {
-    public function index()
-    {
-        $header = Header::all();
+   public function index() {
+      $pengurus = Pengurus::all();
+      return view('admin.pengurus.index', compact('pengurus'));
+   }
 
-        return view('admin.header.index', compact('header'));
-    }
+   public function create() {
+      $prodi = ProgramStudi::all();
+      $divisi = Divisi::all();
+      $jabatan = Jabatan::all();
 
-    public function create()
-    {
-        return view('admin.header.create');
-    }
+      return view('admin.pengurus.create', compact('prodi', 'divisi', 'jabatan'));
+   }
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'nama_organisasi'  => 'required|max:100',
-            'nama_universitas' => 'required|max:100',
-            'judul_header'     => 'required|max:50',
-            'deskripsi_header' => 'nullable|max:100',
-            'gambar_header'    => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-            'gambar_profil'    => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-            'status'           => 'required|in:Aktif,Nonaktif',
-        ], [
-            'gambar_header.image'  => 'File gambar header harus berupa gambar.',
-            'gambar_header.mimes'  => 'Gambar header harus berformat JPG, JPEG, atau PNG.',
-            'gambar_header.max'    => 'Ukuran gambar header maksimal 5 MB.',
-            'gambar_profil.image'  => 'File gambar profil harus berupa gambar.',
-            'gambar_profil.mimes'  => 'Gambar profil harus berformat JPG, JPEG, atau PNG.',
-            'gambar_profil.max'    => 'Ukuran gambar profil maksimal 5 MB.',
-        ]);
+   public function store(Request $request){
+      $request->validate([
+         'nama_lengkap'     => 'required|max:100',
+         'nim'              => 'required|unique:tbl_pengurus,nim',
+         'foto'             => 'nullable|image|mimes:jpg,png,jpeg|max:5120',
+         'no_hp'            => 'nullable|max:15',
+         'program_studi_id' => 'required|exists:tbl_prodi,id',
+         'divisi_id'        => 'required|exists:tbl_divisi,id',
+         'jabatan_id'       => 'required|exists:tbl_jabatan,id',
+         'angkatan'         => 'required|numeric',
+         'status'           => 'required',
+      ]);
 
-        try {
-            $data = $request->only([
-                'nama_organisasi',
-                'nama_universitas',
-                'judul_header',
-                'deskripsi_header',
-                'status',
-            ]);
+      try {
+         $data = $request->only([
+            'nama_lengkap',
+            'nim',
+            'no_hp',
+            'program_studi_id',
+            'divisi_id',
+            'jabatan_id',
+            'angkatan',
+            'status',
+         ]);
 
-            if ($request->hasFile('gambar_header')) {
-                $data['gambar_header'] = $request->file('gambar_header')
-                    ->store('gambar_header', 'public');
+         if ($request->hasFile('foto')) {
+            $data['foto'] = $request->file('foto')
+            ->store('foto-pengurus', 'public');
+         }
+
+         Pengurus::create($data);
+
+         return redirect()->route('pengurus.index')
+         ->with('success', 'Data Berhasil Di Tambahkan');
+
+      } catch (\Exception $e) {
+         return redirect()->back()
+         ->with('error', 'Data Gagal Di Tambahkan!')->withInput();
+      }
+   }
+
+   public function edit($id){
+      $pengurus = Pengurus::findOrFail($id);
+      $prodi = ProgramStudi::all();
+      $divisi = Divisi::all();
+      $jabatan = Jabatan::all();
+
+      return view('admin.pengurus.edit', compact('pengurus', 'prodi', 'divisi', 'jabatan'));
+   }
+
+   public function update(Request $request,$id){
+      $request->validate([
+         'nama_lengkap'     => 'required|max:100',
+         'nim'              => 'required|unique:tbl_pengurus,nim,'.$id,
+         'foto'             => 'nullable|image|mimes:jpg,png,jpeg|max:5120',
+         'no_hp'            => 'nullable|max:15',
+         'program_studi_id' => 'required|exists:tbl_prodi,id',
+         'divisi_id'        => 'required|exists:tbl_divisi,id',
+         'jabatan_id'       => 'required|exists:tbl_jabatan,id',
+         'angkatan'         => 'required|numeric',
+         'status'           => 'required',
+      ]);
+
+      try {
+         $pengurus = Pengurus::findOrFail($id);
+
+         $data = $request->only([
+            'nama_lengkap',
+            'nim',
+            'no_hp',
+            'program_studi_id',
+            'divisi_id',
+            'jabatan_id',
+            'angkatan',
+            'status',
+         ]);
+
+         if ($request->hasFile('foto')){
+            if ($pengurus->foto) {
+               Storage::disk('public')->delete($pengurus->foto);
             }
 
-            if ($request->hasFile('gambar_profil')) {
-                $data['gambar_profil'] = $request->file('gambar_profil')
-                    ->store('gambar_header', 'public');
-            }
+            $data['foto'] = $request->file('foto')
+            ->store('foto-pengurus', 'public');
+         }
 
-            Header::create($data);
+         $pengurus->update($data);
 
-            return redirect()->route('header.index')
-                ->with('success', 'Data Berhasil Ditambahkan');
+         return redirect()->route('pengurus.index')
+         ->with('success', 'Data Berhasil Di Ubah');
 
-        } catch (\Exception $e) {
-            return redirect()->back()
-                ->with('error', 'Data Gagal Ditambahkan!')
-                ->withInput();
-        }
-    }
+      } catch (\Exception $e) {
+         return redirect()->back()
+         ->with('error', 'Data Gagal Di Perbarui')->withInput();
+      }
+   }
 
-    public function edit($id)
-    {
-        $header = Header::findOrFail($id);
+   public function destroy($id){
+      try {
+         $pengurus = Pengurus::findOrFail($id);
 
-        return view('admin.header.edit', compact('header'));
-    }
+         if ($pengurus->foto) {
+            Storage::disk('public')->delete($pengurus->foto);
+         }
 
-    public function update(Request $request, $id)
-    {
-        $request->validate([
-            'nama_organisasi'  => 'required|max:100',
-            'nama_universitas' => 'required|max:100',
-            'judul_header'     => 'required|max:50',
-            'deskripsi_header' => 'nullable|max:100',
-            'gambar_header'    => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-            'gambar_profil'    => 'nullable|image|mimes:jpg,jpeg,png|max:5120',
-            'status'           => 'required|in:Aktif,Nonaktif',
-        ], [
-            'gambar_header.image'  => 'File gambar header harus berupa gambar.',
-            'gambar_header.mimes'  => 'Gambar header harus berformat JPG, JPEG, atau PNG.',
-            'gambar_header.max'    => 'Ukuran gambar header maksimal 5 MB.',
-            'gambar_profil.image'  => 'File gambar profil harus berupa gambar.',
-            'gambar_profil.mimes'  => 'Gambar profil harus berformat JPG, JPEG, atau PNG.',
-            'gambar_profil.max'    => 'Ukuran gambar profil maksimal 5 MB.',
-        ]);
+         $pengurus->delete();
 
-        try {
-            $header = Header::findOrFail($id);
+         return redirect()->route('pengurus.index')
+         ->with('success', 'Data Berhasil Di Hapus');
 
-            $data = $request->only([
-                'nama_organisasi',
-                'nama_universitas',
-                'judul_header',
-                'deskripsi_header',
-                'status',
-            ]);
-
-            if ($request->hasFile('gambar_header')) {
-
-                if ($header->gambar_header) {
-                    Storage::disk('public')->delete($header->gambar_header);
-                }
-
-                $data['gambar_header'] = $request->file('gambar_header')
-                    ->store('gambar_header', 'public');
-            }
-
-            if ($request->hasFile('gambar_profil')) {
-
-                if ($header->gambar_profil) {
-                    Storage::disk('public')->delete($header->gambar_profil);
-                }
-
-                $data['gambar_profil'] = $request->file('gambar_profil')
-                    ->store('gambar_header', 'public');
-            }
-
-            $header->update($data);
-
-            return redirect()->route('header.index')
-                ->with('success', 'Data Berhasil Diperbarui');
-
-        } catch (\Exception $e) {
-            return redirect()->back()
-                ->with('error', 'Data Gagal Diperbarui!')
-                ->withInput();
-        }
-    }
-
-    public function destroy($id)
-    {
-        try {
-            $header = Header::findOrFail($id);
-
-            if ($header->gambar_header) {
-                Storage::disk('public')->delete($header->gambar_header);
-            }
-
-            if ($header->gambar_profil) {
-                Storage::disk('public')->delete($header->gambar_profil);
-            }
-
-            $header->delete();
-
-            return redirect()->route('header.index')
-                ->with('success', 'Data Berhasil Dihapus');
-
-        } catch (\Exception $e) {
-            return redirect()->back()
-                ->with('error', 'Data Gagal Dihapus!');
-        }
-    }
+      } catch (\Exception $e) {
+         return redirect()->back()
+         ->with('error', 'Data Gagal Di Hapus!');
+      }
+   }
 }

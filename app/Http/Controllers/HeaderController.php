@@ -21,8 +21,8 @@ class HeaderController extends Controller
          'judul_header'       => 'required|max:100',
          'deskripsi_header'   => 'required|max:100',
          'status'             => 'required|in:Aktif,Nonaktif',
-         'gambar_header'      => 'nullable|image|mimes:jpg,png,jpeg|max:5120',
-         'gambar_profil'      => 'nullable|image|mimes:jpg,png,jpeg|max:5120',
+         'gambar_header'      => 'nullable|image|mimes:jpg,png,jpeg|max:2000',
+         'gambar_profil'      => 'nullable|image|mimes:jpg,png,jpeg|max:2000',
       ]);
 
       try {
@@ -66,9 +66,14 @@ class HeaderController extends Controller
          'judul_header'       => 'required|max:100',
          'deskripsi_header'   => 'required|max:100',
          'status'             => 'required|in:Aktif,Nonaktif',
-         'gambar_header'      => 'nullable|image|mimes:jpg,png,jpeg|max:5120',
-         'gambar_profil'      => 'nullable|image|mimes:jpg,png,jpeg|max:5120',
+         'gambar_header'      => 'nullable|image|mimes:jpg,png,jpeg|max:2000',
+         'gambar_profil'      => 'nullable|image|mimes:jpg,png,jpeg|max:2000',
+       ],    [
+         'gambar_header.max' => 'Ukuran gambar header tidak boleh lebih dari 2 MB!',
+      'gambar_profil.max' => 'Ukuran gambar profil tidak boleh lebih dari 2 MB!',
+     
       ]);
+      
 
       try {
          $header = Header::findOrFail($id);

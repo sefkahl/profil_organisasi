@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -7,7 +8,7 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    function index()
+    public function index()
     {
         return view('auth.login');
     }
@@ -40,14 +41,20 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             return redirect()->route('dashboard');
-        } else {
-            return redirect()->back()
-                ->with('error', 'Password yang Anda masukkan salah!')
-                ->withInput($request->only('email'));
         }
+
+        return redirect()->back()
+            ->with('error', 'Password yang Anda masukkan salah!')
+            ->withInput($request->only('email'));
     }
-    public function logout(){
-        Auth::logout(Auth::user());
-        return redirect('/login');
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
     }
 }
