@@ -15,22 +15,22 @@
                   <div class="form-row mt-3">
                      <div class="form-group col-md-6">
                         <label>Nama Organisasi</label>
-                        <input type="text" class="form-control" name="nama_organisasi" value="{{ old('nama_organisasi', $header->nama_organisasi) }}" placeholder="Nama Singkatan Organisasi" required>
+                        <input type="text" class="form-control" name="nama_organisasi" required value="{{ old('nama_organisasi', $header->nama_organisasi) }}" placeholder="Nama Singkatan Organisasi" required>
                      </div>
 
                      <div class="form-group col-md-6">
                         <label>Nama Universitas</label>
-                        <input type="text" class="form-control" name="nama_universitas" value="{{ old('nama_universitas', $header->nama_universitas) }}" placeholder="Nama Universitas" required>
+                        <input type="text" class="form-control" name="nama_universitas" required value="{{ old('nama_universitas', $header->nama_universitas) }}" placeholder="Nama Universitas" required>
                      </div>
 
                      <div class="form-group col-md-6">
                         <label>Judul Header</label>
-                        <input type="text" class="form-control" name="judul_header" value="{{ old('judul_header', $header->judul_header) }}" placeholder="Judul Header Organisasi" required>
+                        <input type="text" class="form-control" name="judul_header" required value="{{ old('judul_header', $header->judul_header) }}" placeholder="Judul Header Organisasi" required>
                      </div>
 
                      <div class="form-group col-md-6">
                         <label>Detail Organisasi</label>
-                        <textarea class="form-control" name="deskripsi_header" placeholder="Detail Organisasi">{{ old('deskripsi_header', $header->deskripsi_header) }}</textarea>
+                        <textarea class="form-control" name="deskripsi_header" placeholder="Detail Organisasi" required>{{ old('deskripsi_header', $header->deskripsi_header) }}</textarea>
                      </div>
 
                      <div class="form-group col-md-6">
@@ -42,7 +42,7 @@
                            </div>
                         @endif
 
-                        <input type="file" class="form-control" name="gambar_header" accept=".jpg,.jpeg,.png">
+                        <input type="file" class="form-control" name="gambar_header" accept=".jpg,.jpeg,.png" required>
                         @error('gambar_header')
                      <small class="text-danger d-block mt-1"><i class="fas fa-exclamation-circle"></i> {{ $message }}</small>
                         @enderror
@@ -58,7 +58,7 @@
                            </div>
                         @endif
 
-                        <input type="file" class="form-control" name="gambar_profil" accept=".jpg,.jpeg,.png">
+                        <input type="file" class="form-control" name="gambar_profil" accept=".jpg,.jpeg,.png" required>
                         @error('gambar_profil')
                         <small class="text-danger d-block mt-1"><i class="fas fa-exclamation-circle"></i> {{ $message }}</small>
                         @enderror

@@ -8,6 +8,7 @@
             <a href="{{ route('berita.create') }}" class="btn btn-success"><i class="fas fa-plus-circle"></i> Tambah</a>
          </div>
          <div class="card-body">
+            <div class="table-resposive">
             <table class="table table-bordered table-hover">
                <thead>
                   <tr>
@@ -81,6 +82,7 @@
                   @endforelse
                </tbody>
             </table>
+            </div>
          </div>
       </div>
    </div>

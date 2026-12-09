@@ -1,7 +1,5 @@
 <?php
-
 return [
-
    [
       'type' => 'link',
       'label' => 'Dashboard',
@@ -9,7 +7,6 @@ return [
       'route' => 'dashboard',
       'permission' => 'dashboard',
    ],
-
    [
       'type' => 'group',
       'label' => 'Manajemen User',
@@ -85,7 +82,7 @@ return [
             'permission' => 'berita',
          ],
          [
-            'label' => 'Profil Organisasi',
+            'label' => 'Tentang Kami',
             'route' => 'profil-organisasi.index',
             'permission' => 'profil-organisasi',
          ],

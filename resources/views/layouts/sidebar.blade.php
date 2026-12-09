@@ -143,7 +143,7 @@
                   <li class="nav-item">
                      <a href="{{ route('profil-organisasi.index') }}" class="nav-link">
                         <i class="fas fa-circle nav-icon"></i>
-                        <p>Profil Organisasi</p>
+                        <p>Tentang Kami</p>
                      </a>
                   </li>
                   @endcan

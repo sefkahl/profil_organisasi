@@ -12,5 +12,6 @@ class Profil extends Model
         'visi',
         'misi',
         'tujuan',
+        'foto',
     ];
 }

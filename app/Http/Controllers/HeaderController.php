@@ -1,20 +1,26 @@
 <?php
+
 namespace App\Http\Controllers;
+
 use App\Models\Header;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+
 class HeaderController extends Controller
 {
-   public function index() {
+   public function index()
+   {
       $header = Header::all();
       return view('admin.header.index', compact('header'));
    }
 
-   public function create() {
+   public function create()
+   {
       return view('admin.header.create');
    }
 
-   public function store(Request $request){
+   public function store(Request $request)
+   {
       $request->validate([
          'nama_organisasi'    => 'required|max:100',
          'nama_universitas'   => 'required|max:100',
@@ -27,39 +33,40 @@ class HeaderController extends Controller
 
       try {
          $data = $request->only([
-         'nama_organisasi',
-         'nama_universitas',
-         'judul_header',
-         'deskripsi_header',
-         'status',
+            'nama_organisasi',
+            'nama_universitas',
+            'judul_header',
+            'deskripsi_header',
+            'status',
          ]);
 
          if ($request->hasFile('gambar_header')) {
             $data['gambar_header'] = $request->file('gambar_header')
-            ->store('gambar_header','public');
+               ->store('gambar_header', 'public');
          }
 
          if ($request->hasFile('gambar_profil')) {
             $data['gambar_profil'] = $request->file('gambar_profil')
-            ->store('gambar_profil','public');
+               ->store('gambar_profil', 'public');
          }
-         
+
          Header::create($data);
          return redirect()->route('header.index')
-         ->with('success', 'Data Berhasil Di Tambahkan');
-
+            ->with('success', 'Data Berhasil Di Tambahkan');
       } catch (\Exception $e) {
          return redirect()->back()
-         ->with('error','Data Gagal Di Tambahkan!')->withInput();
+            ->with('error', 'Data Gagal Di Tambahkan!')->withInput();
       }
    }
 
-   public function edit($id){
+   public function edit($id)
+   {
       $header = Header::findOrFail($id);
       return view('admin.header.edit', compact('header'));
    }
 
-   public function update(Request $request,$id){
+   public function update(Request $request, $id)
+   {
       $request->validate([
          'nama_organisasi'    => 'required|max:100',
          'nama_universitas'   => 'required|max:100',
@@ -68,53 +75,53 @@ class HeaderController extends Controller
          'status'             => 'required|in:Aktif,Nonaktif',
          'gambar_header'      => 'nullable|image|mimes:jpg,png,jpeg|max:2000',
          'gambar_profil'      => 'nullable|image|mimes:jpg,png,jpeg|max:2000',
-       ],    [
-         'gambar_header.max' => 'Ukuran gambar header tidak boleh lebih dari 2 MB!',
-      'gambar_profil.max' => 'Ukuran gambar profil tidak boleh lebih dari 2 MB!',
-     
+      ],    [
+         'gambar_header.max'  => 'Ukuran gambar header tidak boleh lebih dari 2 MB!',
+         'gambar_profil.max'  => 'Ukuran gambar profil tidak boleh lebih dari 2 MB!',
+
       ]);
-      
+
 
       try {
          $header = Header::findOrFail($id);
          $data   = $request->only([
-         'nama_organisasi',
-         'nama_universitas',
-         'judul_header',
-         'deskripsi_header',
-         'status',
+            'nama_organisasi',
+            'nama_universitas',
+            'judul_header',
+            'deskripsi_header',
+            'status',
          ]);
 
-         if ($request->hasFile('gambar_header')){
-            if ($header->gambar_header){
+         if ($request->hasFile('gambar_header')) {
+            if ($header->gambar_header) {
                Storage::disk('public')->delete($header->gambar_header);
             }
 
             $data['gambar_header'] = $request->file('gambar_header')
-            ->store('gambar_header','public');
+               ->store('gambar_header', 'public');
          }
 
-         if ($request->hasFile('gambar_profil')){
+         if ($request->hasFile('gambar_profil')) {
             if ($header->gambar_profil) {
                Storage::disk('public')->delete($header->gambar_profil);
             }
 
             $data['gambar_profil'] = $request->file('gambar_profil')
-            ->store('gambar_profil','public');
+               ->store('gambar_profil', 'public');
          }
 
          $header->update($data);
 
          return redirect()->route('header.index')
-         ->with('success', 'Data Berhasil Di Ubah');
-
+            ->with('success', 'Data Berhasil Di Ubah');
       } catch (\Exception $e) {
          return redirect()->back()
-         ->with('error', 'Data Gagal Di Perbarui')->withInput();
+            ->with('error', 'Data Gagal Di Perbarui')->withInput();
       }
    }
 
-   public function destroy($id){
+   public function destroy($id)
+   {
 
       try {
          $header = Header::findOrFail($id);
@@ -130,11 +137,10 @@ class HeaderController extends Controller
          $header->delete();
 
          return redirect()->route('header.index')
-         ->with('success', 'Data Berhasil Di Hapus');
-
+            ->with('success', 'Data Berhasil Di Hapus');
       } catch (\Exception $e) {
          return redirect()->back()
-         ->with('error','Data Gagal Di Hapus!');
+            ->with('error', 'Data Gagal Di Hapus!');
       }
    }
 }

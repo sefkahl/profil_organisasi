@@ -20,10 +20,10 @@
         </section>
         <section class="login">
             <div class="content">
-                <h1>Log In</h1>
+                <h1 style="color: #333333">Log In</h1>
                 <form action="{{ route('login.proses') }}" method="POST">
                     @csrf
-                    <label for="email">Alamat Email </label>
+                    <label for="email" style="color: #333333">Alamat Email </label>
                     <div class="input-group">
                         <i class="fa-regular fa-envelope">
                         </i><input type="email" id="email" name="email" placeholder="Masukkan  email Anda" value="{{ old('email') }}" required>
@@ -31,7 +31,7 @@
                     @error('email')
                     <small class="text-danger">{{ $message }}</small>
                     @enderror
-                    <label for="password">Password</label>
+                    <label for="password" style="color: #333333">Password</label>
                     <div class="input-group">
                         <i class="fa-solid fa-lock"></i>
                         <input type="password" id="password" name="password"placeholder="Masukan password" required>
@@ -46,10 +46,9 @@
                     <small class="text-danger">{{ session('error') }}</small>
                     @endif
                     <div class="form-options">
-                        <!-- <label class="remember">
-                            <input type="checkbox" name="remember"> Remember me
-                        </label> -->
-                        <!-- <a href="#" class="forgot">Lupa Password?</a> -->
+                        <label class="remember">
+                            <input type="checkbox" name="remember" value="1"> Remember me
+                        </label> 
                     </div>
                     <button type="submit" class="btn-login">Masuk <i class="fa-solid fa-arrow-right"></i></button>
                 </form>

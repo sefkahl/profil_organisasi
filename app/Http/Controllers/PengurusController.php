@@ -11,12 +11,14 @@ use Illuminate\Support\Facades\Storage;
 
 class PengurusController extends Controller
 {
-   public function index() {
+   public function index()
+   {
       $pengurus = Pengurus::all();
       return view('admin.pengurus.index', compact('pengurus'));
    }
 
-   public function create() {
+   public function create()
+   {
       $prodi = ProgramStudi::all();
       $divisi = Divisi::all();
       $jabatan = Jabatan::all();
@@ -24,7 +26,8 @@ class PengurusController extends Controller
       return view('admin.pengurus.create', compact('prodi', 'divisi', 'jabatan'));
    }
 
-   public function store(Request $request){
+   public function store(Request $request)
+   {
       $request->validate([
          'nama_lengkap'     => 'required|max:100',
          'nim'              => 'required|unique:tbl_pengurus,nim',
@@ -51,21 +54,21 @@ class PengurusController extends Controller
 
          if ($request->hasFile('foto')) {
             $data['foto'] = $request->file('foto')
-            ->store('foto-pengurus', 'public');
+               ->store('foto-pengurus', 'public');
          }
 
          Pengurus::create($data);
 
          return redirect()->route('pengurus.index')
-         ->with('success', 'Data Berhasil Di Tambahkan');
-
+            ->with('success', 'Data Berhasil Di Tambahkan');
       } catch (\Exception $e) {
          return redirect()->back()
-         ->with('error', 'Data Gagal Di Tambahkan!')->withInput();
+            ->with('error', 'Data Gagal Di Tambahkan!')->withInput();
       }
    }
 
-   public function edit($id){
+   public function edit($id)
+   {
       $pengurus = Pengurus::findOrFail($id);
       $prodi = ProgramStudi::all();
       $divisi = Divisi::all();
@@ -74,10 +77,11 @@ class PengurusController extends Controller
       return view('admin.pengurus.edit', compact('pengurus', 'prodi', 'divisi', 'jabatan'));
    }
 
-   public function update(Request $request,$id){
+   public function update(Request $request, $id)
+   {
       $request->validate([
          'nama_lengkap'     => 'required|max:100',
-         'nim'              => 'required|unique:tbl_pengurus,nim,'.$id,
+         'nim'              => 'required|unique:tbl_pengurus,nim,' . $id,
          'foto'             => 'nullable|image|mimes:jpg,png,jpeg|max:5120',
          'no_hp'            => 'nullable|max:15',
          'program_studi_id' => 'required|exists:tbl_prodi,id',
@@ -101,27 +105,27 @@ class PengurusController extends Controller
             'status',
          ]);
 
-         if ($request->hasFile('foto')){
+         if ($request->hasFile('foto')) {
             if ($pengurus->foto) {
                Storage::disk('public')->delete($pengurus->foto);
             }
 
             $data['foto'] = $request->file('foto')
-            ->store('foto-pengurus', 'public');
+               ->store('foto-pengurus', 'public');
          }
 
          $pengurus->update($data);
 
          return redirect()->route('pengurus.index')
-         ->with('success', 'Data Berhasil Di Ubah');
-
+            ->with('success', 'Data Berhasil Di Ubah');
       } catch (\Exception $e) {
          return redirect()->back()
-         ->with('error', 'Data Gagal Di Perbarui')->withInput();
+            ->with('error', 'Data Gagal Di Perbarui')->withInput();
       }
    }
 
-   public function destroy($id){
+   public function destroy($id)
+   {
       try {
          $pengurus = Pengurus::findOrFail($id);
 
@@ -132,11 +136,10 @@ class PengurusController extends Controller
          $pengurus->delete();
 
          return redirect()->route('pengurus.index')
-         ->with('success', 'Data Berhasil Di Hapus');
-
+            ->with('success', 'Data Berhasil Di Hapus');
       } catch (\Exception $e) {
          return redirect()->back()
-         ->with('error', 'Data Gagal Di Hapus!');
+            ->with('error', 'Data Gagal Di Hapus!');
       }
    }
 }

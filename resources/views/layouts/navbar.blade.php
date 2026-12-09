@@ -3,14 +3,7 @@
       <li class="nav-item">
          <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
       </li>
-      <li class="nav-item d-none d-sm-inline-block">
-         <a href="{{ route('dashboard') }}" class="nav-link">
-            <div class="spinner-grow spinner-grow-sm text-danger" role="status">
-               <span class="sr-only">Loading...</span>
-            </div>
-            <span class="font-weight-bold text-danger">SISTEM ORGANIZE</span>
-         </a
-            </li>
+      <li class="nav-item text-bold h5 mt-1 "><i class="fas fa-circle text-secondary"></i> ORGANISASI</li>
    </ul>
    <ul class="navbar-nav ml-auto">
       <li class="nav-item dropdown">

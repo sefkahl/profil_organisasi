@@ -12,11 +12,16 @@
                   <i class="fas fa-arrow-left"></i> Kembali
                </a>
 
-               <form method="POST" action="{{ route('profil-organisasi.update', $profil->id) }}">
+               <form method="POST" action="{{ route('profil-organisasi.update', $profil->id) }}" enctype="multipart/form-data">
                   @csrf
                   @method('PUT')
 
                   <div class="form-row mt-3">
+                     <div class="form-group col-md-6">
+                        <label>Foto </label>
+                        <input type="file" class="form-control" name="foto" accept=".jpg,.jpeg,.png">
+                        <small>Pilih foto jika ingin mengganti foto. File JPG, JPEG, PNG.</small>
+                     </div>
                      <div class="form-group col-md-12">
                         <label>Sejarah Organisasi</label>
                         <textarea name="sejarah" class="form-control" rows="5"

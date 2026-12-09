@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,8 +26,7 @@
 </style> --}}
 </head>
 
-<body class="hold-transition sidebar-mini layout-fixed text-sm">
-    <div class="wrapper">
+<body class="hold-transition sidebar-mini layout-fixed text-sm">    <div class="wrapper">
 
         @include('layouts.navbar')
         @include('layouts.sidebar')
@@ -51,7 +49,7 @@
                 </div>
             </div>
 
-            @yield('content')
+            @yield('content')    
         </div>
         <footer class="main-footer">
             <strong>Copyright &copy; 2026 <a href="https://adminlte.io">Sevka Coding</a>.</strong>

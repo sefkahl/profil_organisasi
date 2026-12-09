@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Jabatan;
 use Illuminate\Http\Request;
 
@@ -61,10 +62,9 @@ class JabatanController extends Controller
          ]);
 
          return redirect()->route('jabatan.index')
-         ->with('success', 'Data Berhasil Diperbarui');
-      
-         } catch (\Exception $e) {
-            return redirect()->back()
+            ->with('success', 'Data Berhasil Diperbarui');
+      } catch (\Exception $e) {
+         return redirect()->back()
             ->with('error', 'Data Gagal Diperbarui!')
             ->withInput();
       }

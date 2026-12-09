@@ -12,6 +12,7 @@
          </div>
 
          <div class="card-body">
+            <div class="table-responsive">
             <table id="example1" class="table table-bordered table-hover">
                <thead>
                   <tr>
@@ -95,12 +96,12 @@
                   @endforelse
                </tbody>
             </table>
+            </div>
 
             @foreach ($header as $item)
             <div class="modal fade" id="deskripsi_header{{ $item->id }}">
                <div class="modal-dialog">
                   <div class="modal-content">
-
                      <div class="modal-header">
                         <h5 class="modal-title">Deskripsi Header</h5>
                         <button type="button" class="close" data-dismiss="modal">

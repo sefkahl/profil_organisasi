@@ -1,15 +1,13 @@
 <?php
-
 namespace App\Providers;
-
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Gate;
-
 use App\Models\Header;
 use App\Models\Pengurus;
 use App\Models\Divisi;
 use App\Models\Jabatan;
+use App\Models\Profil;
 use App\Models\ProgramStudi;
 use App\Models\ProgramKerja;
 
@@ -23,12 +21,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::share([
-            'header' => Header::first(),
-            'pengurus' => Pengurus::all(),
-            'divisi'   => Divisi::all(),
-            'jabatan'  => Jabatan::all(),
-            'prodi'    => ProgramStudi::all(),
-            'proker' => ProgramKerja::all(),
+            'header'        => Header::first(),
+           'pengurus'       => Pengurus::where('status', 'Aktif')->get(),
+            'divisi'        => Divisi::all(),
+            'jabatan'       => Jabatan::all(),
+            'prodi'         => ProgramStudi::all(),
+            'proker'        => ProgramKerja::all(),
+            'profil'        => Profil::first(),
         ]);
 
         Gate::before(function ($user, $ability) {

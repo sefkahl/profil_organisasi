@@ -37,7 +37,9 @@ class AuthController extends Controller
             'password' => $request->password,
         ];
 
-        if (Auth::attempt($infoLogin)) {
+       $remember = $request->has('remember');
+
+        if (Auth::attempt($infoLogin, $remember)) {
             $request->session()->regenerate();
 
             return redirect()->route('dashboard');

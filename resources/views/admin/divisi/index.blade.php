@@ -8,6 +8,7 @@
             <a href="{{ route('divisi.create') }}" class="btn btn-success"> <i class="fas fa-plus-circle"></i> Tambah </a>
          </div>
          <div class="card-body">
+            <div class="table-responsive">
             <table id="example1" class="table table-bordered table-hover">
                <thead>
                   <tr>
@@ -68,6 +69,7 @@
                   @endforelse
                </tbody>
             </table>
+            </div>
          </div>
       </div>
    </div>
