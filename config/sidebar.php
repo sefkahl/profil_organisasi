@@ -96,9 +96,16 @@ return [
    ],
    [
 'type'       => 'link',
+'label'      => 'agenda',
+'icon'       => 'fas fa-file-user',
+'route'      => 'agenda.index',
+'permission' => 'agenda',
+   ],
+   [
+'type'       => 'link',
 'label'      => 'Laporan',
 'icon'       => 'fas fa-file-alt',
-'route'      => 'lapran.index',
+'route'      => 'laporan.index',
 'permission' => 'laporan',
    ],
 

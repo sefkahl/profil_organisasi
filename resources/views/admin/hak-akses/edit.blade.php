@@ -34,22 +34,19 @@
                             <div class="form-group form-check d-inline-block">
                                 <input type="checkbox" name="permissions[]" value="{{ $permission->id }}" class="form-check-input" id="permission{{ $permission->id }}"
                                     {{ in_array($permission->id, old('permissions', $role->permissions->pluck('id')->toArray())) ? 'checked' : '' }}>
-                                <label class="form-check-label" for="permission{{ $permission->id }}">{{ $permission->nama_menu }}
-                                </label>
+                                <label class="form-check-label" for="permission{{ $permission->id }}">{{ $permission->nama_menu }}</label>
+                                
                             </div>
                             @endforeach
                         </div>
                         @if ($permissions->isEmpty())
-                        <div class="alert alert-warning">
-                            Belum ada daftar permission menu.
-                        </div>
+                        <div class="alert alert-warning">Belum ada daftar permission menu.</div>
                         @endif
                     </div>
-                </div>
-                <div class="card-footer">
-                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Perubahan </button>
-                    <a href="{{ route('hak-akses.index') }}" class="btn btn-secondary">Kembali
-                    </a>
+                    <div>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Simpan </button>
+                    <a href="{{ route('hak-akses.index') }}" class="btn btn-danger">Kembali</a>
+                     </div>
                 </div>
             </form>
         </div>

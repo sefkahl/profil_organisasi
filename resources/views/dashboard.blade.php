@@ -1,6 +1,7 @@
 @extends('layouts.master')
 @section('title', 'Dashboard')
 @section('content')
+
 <section class="content">
    <div class="container-fluid">
       <div class="row">
@@ -8,8 +9,7 @@
             <div class="card bg-secondary text-white shadow-sm mt-3 mb-3">
                <div class="card-body py-3">
                   <div class="d-flex align-items-center">
-                     <div class="mr-3">
-                        <i class="fas fa-user-circle fa-5x"></i>
+                     <div class="mr-3"> <i class="fas fa-user-circle fa-5x"></i>
                      </div>
                      <div>
                         <h3 class="font-weight-bold mb-1"> Welcome back! {{ auth()->user()->username }} 👋</h3>
@@ -24,26 +24,26 @@
          <div class="col-lg-3 col-6">
             <div class="small-box bg-info">
                <div class="inner">
-                  <h3>150</h3>
-                  <p>New Orders</p>
+                  <h3 class="text-dark">{{ $totalUser }}</i></h3>
+                  <p>User</p>
                </div>
                <div class="icon">
-                  <i class="ion ion-bag"></i>
+                  <i class="fas fa-user"></i>
                </div>
-               <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+               <a href="{{route('user.index')}}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
             </div>
          </div>
          <div class="col-lg-3 col-6">
             <!-- small box -->
             <div class="small-box bg-success">
                <div class="inner">
-                  <h3>53<sup style="font-size: 20px">%</sup></h3>
-                  <p>Bounce Rate</p>
+                  <h3>{{$totalPengurus}}</h3>
+                  <p>Total Pengurus</p>
                </div>
                <div class="icon">
-                  <i class="ion ion-stats-bars"></i>
+                  <i class="fas fa-user-graduate"></i>
                </div>
-               <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+               <a href="{{route('pengurus.index')}}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
             </div>
          </div>
          <!-- ./col -->
@@ -51,14 +51,13 @@
             <!-- small box -->
             <div class="small-box bg-warning">
                <div class="inner">
-                  <h3>44</h3>
-
-                  <p>User Registrations</p>
+                  <h3>{{$totalBerita}}</h3>
+                  <p>Berita</p>
                </div>
                <div class="icon">
-                  <i class="ion ion-person-add"></i>
+                  <i class="fas fa-newspaper"></i>
                </div>
-               <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+               <a href="{{route('berita.index')}}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
             </div>
          </div>
          <!-- ./col -->
@@ -66,61 +65,29 @@
             <!-- small box -->
             <div class="small-box bg-danger">
                <div class="inner">
-                  <h3>65</h3>
-
-                  <p>Unique Visitors</p>
+                  <h3>{{$totalProgramKerja}}</h3>
+                  <p>Program Kerja</p>
                </div>
                <div class="icon">
-                  <i class="ion ion-pie-graph"></i>
+                  <i class="fas fa-tasks"></i>
                </div>
                <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
             </div>
          </div>
       </div>
+      
       <div class="row">
-         <section class="col-lg-7 connectedSortable">
-            <div class="card">
-               <div class="card-header">
-                  <h3 class="card-title">
-                     <i class="fas fa-chart-pie mr-1"></i>
-                     Sales
-                  </h3>
-                  <div class="card-tools">
-                     <ul class="nav nav-pills ml-auto">
-                        <li class="nav-item">
-                           <a class="nav-link active" href="#revenue-chart" data-toggle="tab">Area</a>
-                        </li>
-                        <li class="nav-item">
-                           <a class="nav-link" href="#sales-chart" data-toggle="tab">Donut</a>
-                        </li>
-                     </ul>
-                  </div>
-               </div>
-               <div class="card-body">
-                  <div class="tab-content p-0">
-                     <div class="chart tab-pane active" id="revenue-chart"
-                        style="position: relative; height: 300px;">
-                        <canvas id="revenue-chart-canvas" height="300" style="height: 300px;"></canvas>
-                     </div>
-                     <div class="chart tab-pane" id="sales-chart" style="position: relative; height: 300px;">
-                        <canvas id="sales-chart-canvas" height="300" style="height: 300px;"></canvas>
-                     </div>
-                  </div>
-               </div>
-            </div>
+         <section class="col-lg-12 connectedSortable">
             <div class="card direct-chat direct-chat-primary">
                <div class="card-header">
                   <h3 class="card-title">Direct Chat</h3>
                   <div class="card-tools">
                      <span title="3 New Messages" class="badge badge-primary">3</span>
-                     <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                        <i class="fas fa-minus"></i>
+                     <button type="button" class="btn btn-tool" data-card-widget="collapse"> <i class="fas fa-minus"></i>
                      </button>
-                     <button type="button" class="btn btn-tool" title="Contacts" data-widget="chat-pane-toggle">
-                        <i class="fas fa-comments"></i>
+                     <button type="button" class="btn btn-tool" title="Contacts" data-widget="chat-pane-toggle"> <i class="fas fa-comments"></i>
                      </button>
-                     <button type="button" class="btn btn-tool" data-card-widget="remove">
-                        <i class="fas fa-times"></i>
+                     <button type="button" class="btn btn-tool" data-card-widget="remove"> <i class="fas fa-times"></i>
                      </button>
                   </div>
                </div>
@@ -141,7 +108,7 @@
                            <span class="direct-chat-name float-right">Sarah Bullock</span>
                            <span class="direct-chat-timestamp float-left">23 Jan 2:05 pm</span>
                         </div>
-                        <img class="direct-chat-img" src="dist/img/user3-128x128.jpg" alt="message user image">
+                        <img class="direct-chat-img" src="" alt="message user image">
                         <div class="direct-chat-text">
                            You better believe it!
                         </div>
@@ -151,7 +118,7 @@
                            <span class="direct-chat-name float-left">Alexander Pierce</span>
                            <span class="direct-chat-timestamp float-right">23 Jan 5:37 pm</span>
                         </div>
-                        <img class="direct-chat-img" src="dist/img/user1-128x128.jpg" alt="message user image">
+                        <img class="direct-chat-img" src="" alt="message user image">
                         <div class="direct-chat-text">
                            Working with AdminLTE on a great new app! Wanna join?
                         </div>
@@ -161,7 +128,7 @@
                            <span class="direct-chat-name float-right">Sarah Bullock</span>
                            <span class="direct-chat-timestamp float-left">23 Jan 6:10 pm</span>
                         </div>
-                        <img class="direct-chat-img" src="dist/img/user3-128x128.jpg" alt="message user image">
+                        <img class="direct-chat-img" src="" alt="message user image">
                         <div class="direct-chat-text">
                            I would love to.
                         </div>
@@ -171,7 +138,7 @@
                      <ul class="contacts-list">
                         <li>
                            <a href="#">
-                              <img class="contacts-list-img" src="dist/img/user1-128x128.jpg" alt="User Avatar">
+                              <img class="contacts-list-img" src="" alt="User Avatar">
                               <div class="contacts-list-info">
                                  <span class="contacts-list-name">
                                     Count Dracula
@@ -183,7 +150,7 @@
                         </li>
                         <li>
                            <a href="#">
-                              <img class="contacts-list-img" src="dist/img/user7-128x128.jpg" alt="User Avatar">
+                              <img class="contacts-list-img" src="{{ url('template/dist/img/user7-128x128.jpg') }}" alt="User Avatar">
                               <div class="contacts-list-info">
                                  <span class="contacts-list-name">
                                     Sarah Doe
@@ -195,7 +162,7 @@
                         </li>
                         <li>
                            <a href="#">
-                              <img class="contacts-list-img" src="dist/img/user3-128x128.jpg" alt="User Avatar">
+                              <img class="contacts-list-img" src="" alt="User Avatar">
                               <div class="contacts-list-info">
                                  <span class="contacts-list-name">
                                     Nadia Jolie
@@ -207,7 +174,7 @@
                         </li>
                         <li>
                            <a href="#">
-                              <img class="contacts-list-img" src="dist/img/user5-128x128.jpg" alt="User Avatar">
+                              <img class="contacts-list-img" src="{{ url('template/dist/img/user5-128x128.jpg') }}" alt="User Avatar">
                               <div class="contacts-list-info">
                                  <span class="contacts-list-name">
                                     Nora S. Vans
@@ -219,7 +186,7 @@
                         </li>
                         <li>
                            <a href="#">
-                              <img class="contacts-list-img" src="dist/img/user6-128x128.jpg" alt="User Avatar">
+                              <img class="contacts-list-img" src="{{ url('template/dist/img/user6-128x128.jpg') }}" alt="User Avatar">
                               <div class="contacts-list-info">
                                  <span class="contacts-list-name">
                                     John K.
@@ -231,7 +198,7 @@
                         </li>
                         <li>
                            <a href="#">
-                              <img class="contacts-list-img" src="dist/img/user8-128x128.jpg" alt="User Avatar">
+                              <img class="contacts-list-img" src="" alt="User Avatar">
                               <div class="contacts-list-info">
                                  <span class="contacts-list-name">
                                     Kenneth M.
@@ -255,239 +222,146 @@
                   </form>
                </div>
             </div>
-            <div class="card">
-               <div class="card-header">
-                  <h3 class="card-title">
-                     <i class="ion ion-clipboard mr-1"></i>
-                     To Do List
-                  </h3>
-                  <div class="card-tools">
-                     <ul class="pagination pagination-sm">
-                        <li class="page-item"><a href="#" class="page-link">&laquo;</a></li>
-                        <li class="page-item"><a href="#" class="page-link">1</a></li>
-                        <li class="page-item"><a href="#" class="page-link">2</a></li>
-                        <li class="page-item"><a href="#" class="page-link">3</a></li>
-                        <li class="page-item"><a href="#" class="page-link">&raquo;</a></li>
-                     </ul>
-                  </div>
-               </div>
-               <div class="card-body">
-                  <ul class="todo-list" data-widget="todo-list">
-                     <li>
-                        <span class="handle">
-                           <i class="fas fa-ellipsis-v"></i>
-                           <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                           <input type="checkbox" value="" name="todo1" id="todoCheck1">
-                           <label for="todoCheck1"></label>
-                        </div>
-                        <span class="text">Design a nice theme</span>
-                        <small class="badge badge-danger"><i class="far fa-clock"></i> 2 mins</small>
-                        <div class="tools">
-                           <i class="fas fa-edit"></i>
-                           <i class="fas fa-trash-o"></i>
-                        </div>
-                     </li>
-                     <li>
-                        <span class="handle">
-                           <i class="fas fa-ellipsis-v"></i>
-                           <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                           <input type="checkbox" value="" name="todo2" id="todoCheck2" checked>
-                           <label for="todoCheck2"></label>
-                        </div>
-                        <span class="text">Make the theme responsive</span>
-                        <small class="badge badge-info"><i class="far fa-clock"></i> 4 hours</small>
-                        <div class="tools">
-                           <i class="fas fa-edit"></i>
-                           <i class="fas fa-trash-o"></i>
-                        </div>
-                     </li>
-                     <li>
-                        <span class="handle">
-                           <i class="fas fa-ellipsis-v"></i>
-                           <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                           <input type="checkbox" value="" name="todo3" id="todoCheck3">
-                           <label for="todoCheck3"></label>
-                        </div>
-                        <span class="text">Let theme shine like a star</span>
-                        <small class="badge badge-warning"><i class="far fa-clock"></i> 1 day</small>
-                        <div class="tools">
-                           <i class="fas fa-edit"></i>
-                           <i class="fas fa-trash-o"></i>
-                        </div>
-                     </li>
-                     <li>
-                        <span class="handle">
-                           <i class="fas fa-ellipsis-v"></i>
-                           <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                           <input type="checkbox" value="" name="todo4" id="todoCheck4">
-                           <label for="todoCheck4"></label>
-                        </div>
-                        <span class="text">Let theme shine like a star</span>
-                        <small class="badge badge-success"><i class="far fa-clock"></i> 3 days</small>
-                        <div class="tools">
-                           <i class="fas fa-edit"></i>
-                           <i class="fas fa-trash-o"></i>
-                        </div>
-                     </li>
-                     <li>
-                        <span class="handle">
-                           <i class="fas fa-ellipsis-v"></i>
-                           <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                           <input type="checkbox" value="" name="todo5" id="todoCheck5">
-                           <label for="todoCheck5"></label>
-                        </div>
-                        <span class="text">Check your messages and notifications</span>
-                        <small class="badge badge-primary"><i class="far fa-clock"></i> 1 week</small>
-                        <div class="tools">
-                           <i class="fas fa-edit"></i>
-                           <i class="fas fa-trash-o"></i>
-                        </div>
-                     </li>
-                     <li>
-                        <span class="handle">
-                           <i class="fas fa-ellipsis-v"></i>
-                           <i class="fas fa-ellipsis-v"></i>
-                        </span>
-                        <div class="icheck-primary d-inline ml-2">
-                           <input type="checkbox" value="" name="todo6" id="todoCheck6">
-                           <label for="todoCheck6"></label>
-                        </div>
-                        <span class="text">Let theme shine like a star</span>
-                        <small class="badge badge-secondary"><i class="far fa-clock"></i> 1 month</small>
-                        <div class="tools">
-                           <i class="fas fa-edit"></i>
-                           <i class="fas fa-trash-o"></i>
-                        </div>
-                     </li>
-                  </ul>
-               </div>
-               <div class="card-footer clearfix">
-                  <button type="button" class="btn btn-primary float-right"><i class="fas fa-plus"></i> Add item</button>
-               </div>
-            </div>
-         </section>
-         <section class="col-lg-5 connectedSortable">
-            <div class="card bg-gradient-primary">
-               <div class="card-header border-0">
-                  <h3 class="card-title">
-                     <i class="fas fa-map-marker-alt mr-1"></i>
-                     Visitors
-                  </h3>
-                  <div class="card-tools">
-                     <button type="button" class="btn btn-primary btn-sm daterange" title="Date range">
-                        <i class="far fa-calendar-alt"></i>
-                     </button>
-                     <button type="button" class="btn btn-primary btn-sm" data-card-widget="collapse" title="Collapse">
-                        <i class="fas fa-minus"></i>
-                     </button>
-                  </div>
-               </div>
-               <div class="card-body">
-                  <div id="world-map" style="height: 250px; width: 100%;"></div>
-               </div>
-               <div class="card-footer bg-transparent">
-                  <div class="row">
-                     <div class="col-4 text-center">
-                        <div id="sparkline-1"></div>
-                        <div class="text-white">Visitors</div>
-                     </div>
-                     <div class="col-4 text-center">
-                        <div id="sparkline-2"></div>
-                        <div class="text-white">Online</div>
-                     </div>
-                     <div class="col-4 text-center">
-                        <div id="sparkline-3"></div>
-                        <div class="text-white">Sales</div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <div class="card bg-gradient-info">
-               <div class="card-header border-0">
-                  <h3 class="card-title">
-                     <i class="fas fa-th mr-1"></i>
-                     Sales Graph
-                  </h3>
-                  <div class="card-tools">
-                     <button type="button" class="btn bg-info btn-sm" data-card-widget="collapse">
-                        <i class="fas fa-minus"></i>
-                     </button>
-                     <button type="button" class="btn bg-info btn-sm" data-card-widget="remove">
-                        <i class="fas fa-times"></i>
-                     </button>
-                  </div>
-               </div>
-               <div class="card-body">
-                  <canvas class="chart" id="line-chart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
-               </div>
-               <div class="card-footer bg-transparent">
-                  <div class="row">
-                     <div class="col-4 text-center">
-                        <input type="text" class="knob" data-readonly="true" value="20" data-width="60" data-height="60"
-                           data-fgColor="#39CCCC">
-                        <div class="text-white">Mail-Orders</div>
-                     </div>
-                     <div class="col-4 text-center">
-                        <input type="text" class="knob" data-readonly="true" value="50" data-width="60" data-height="60"
-                           data-fgColor="#39CCCC">
-
-                        <div class="text-white">Online</div>
-                     </div>
-                     <!-- ./col -->
-                     <div class="col-4 text-center">
-                        <input type="text" class="knob" data-readonly="true" value="30" data-width="60" data-height="60"
-                           data-fgColor="#39CCCC">
-
-                        <div class="text-white">In-Store</div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <div class="card bg-gradient-success">
-               <div class="card-header border-0">
-
-                  <h3 class="card-title">
-                     <i class="far fa-calendar-alt"></i>
-                     Calendar
-                  </h3>
-                  <!-- tools card -->
-                  <div class="card-tools">
-                     <!-- button with a dropdown -->
-                     <div class="btn-group">
-                        <button type="button" class="btn btn-success btn-sm dropdown-toggle" data-toggle="dropdown" data-offset="-52">
-                           <i class="fas fa-bars"></i>
-                        </button>
-                        <div class="dropdown-menu" role="menu">
-                           <a href="#" class="dropdown-item">Add new event</a>
-                           <a href="#" class="dropdown-item">Clear events</a>
-                           <div class="dropdown-divider"></div>
-                           <a href="#" class="dropdown-item">View calendar</a>
-                        </div>
-                     </div>
-                     <button type="button" class="btn btn-success btn-sm" data-card-widget="collapse">
-                        <i class="fas fa-minus"></i>
-                     </button>
-                     <button type="button" class="btn btn-success btn-sm" data-card-widget="remove">
-                        <i class="fas fa-times"></i>
-                     </button>
-                  </div>
-               </div>
-               <div class="card-body pt-0">
-                  <div id="calendar" style="width: 100%"></div>
-               </div>
-            </div>
          </section>
       </div>
    </div>
 </section>
-@endsection
+  <section class="content">
+     <div class="container-fluid">
+        <div class="row">
+           <div class="col-md-3">
+              <div class="sticky-top mb-3">
+                 <div class="card">
+                    <div class="card-header">
+                       <h4 class="card-title">Draggable Events</h4>
+                    </div>
+                     <div class="card-body">
+                       <div id="external-events">
+                          @foreach ($agenda as $item)
+                          <div class="external-event text-white" style="background-color: {{ $item->warna }}">
+                             <a href="{{ route('agenda.edit', $item->id) }}"class="text-white"> {{ $item->nama_agenda }} - {{ $item->tanggal_mulai }}</a>
+                          </div>
+                          @endforeach
+                          <div class="checkbox">
+                          </div>
+                       </div>
+                    </div>
+                 </div>
+                 <div class="card">
+                    <div class="card-header">
+                       <h3 class="card-title">Create Event</h3>
+                    </div>
+                    <div class="card-body">
+                       <div class="btn-group" style="width: 100%; margin-bottom: 10px;">
+                          <ul class="fc-color-picker" id="color-chooser">
+                             <li><a class="text-primary" href="#"><i class="fas fa-square"></i></a></li>
+                             <li><a class="text-warning" href="#"><i class="fas fa-square"></i></a></li>
+                             <li><a class="text-success" href="#"><i class="fas fa-square"></i></a></li>
+                             <li><a class="text-danger" href="#"><i class="fas fa-square"></i></a></li>
+                             <li><a class="text-muted" href="#"><i class="fas fa-square"></i></a></li>
+                          </ul>
+                       </div>
+                       <div class="input-group">
+                          <input id="new-event" type="text" class="form-control" placeholder="Event Title">
+                          <div class="input-group-append">
+                             <button id="add-new-event" type="button" class="btn btn-primary">Add</button>
+                          </div>
+                       </div>
+                    </div>
+                 </div>
+              </div>
+           </div>
+           <div class="col-md-9">
+              <div class="card card-primary">
+                 <div class="card-body p-0">
+                    <div id="calendar"></div>
+                 </div>
+              </div>
+           </div>
+        </div>
+     </div>
+  </section>
+
+  @endsection
+@push('scripts')
+  <script>
+     $(function() {
+        function ini_events(ele) {
+           ele.each(function() {
+              var eventObject = { title: $.trim($(this).text()) }
+              $(this).data('eventObject', eventObject)
+              $(this).draggable({
+                 zIndex: 1070,
+                 revert: true, 
+                 revertDuration: 0 
+              })
+           })
+        }
+        ini_events($('#external-events div.external-event'))
+        var date  = new Date()
+        var d     = date.getDate(),
+           m      = date.getMonth(),
+           y      = date.getFullYear()
+        var Calendar = FullCalendar.Calendar;
+        var Draggable = FullCalendarInteraction.Draggable;
+        var containerEl = document.getElementById('external-events');
+        var checkbox = document.getElementById('drop-remove');
+        var calendarEl = document.getElementById('calendar');
+        new Draggable(containerEl, {
+           itemSelector: '.external-event',
+           eventData: function(eventEl) {
+              console.log(eventEl);
+              return {
+                 title: eventEl.innerText,
+                 backgroundColor: window.getComputedStyle(eventEl, null).getPropertyValue('background-color'),
+                 borderColor: window.getComputedStyle(eventEl, null).getPropertyValue('background-color'),
+                 textColor: window.getComputedStyle(eventEl, null).getPropertyValue('color'),
+              };
+           }
+        });
+        var calendar = new Calendar(calendarEl, {
+         locale: 'id',
+           plugins: ['bootstrap', 'interaction', 'dayGrid', 'timeGrid'],
+           header: {
+              left: 'prev,next today',
+              center: 'title',
+              right: 'dayGridMonth,timeGridWeek,timeGridDay'
+           },
+           events:'{{ route("agenda.events") }}',
+           editable: true,
+           droppable: true,
+           drop: function(info) {
+              if (checkbox.checked) {info.draggedEl.parentNode.removeChild(info.draggedEl);}}
+        });
+        calendar.render();
+        $('#calendar').fullCalendar()
+        var currColor = '#3c8dbc'
+        var colorChooser = $('#color-chooser-btn')
+        $('#color-chooser > li > a').click(function(e) {
+           e.preventDefault()
+           currColor = $(this).css('color')
+           $('#add-new-event').css({
+              'background-color': currColor,
+              'border-color': currColor
+           })
+        })
+        $('#add-new-event').click(function(e) {
+           e.preventDefault()
+           var val = $('#new-event').val()
+           if (val.length == 0) {
+              return
+           }
+           var event = $('<div />')
+           event.css({
+              'background-color': currColor,
+              'border-color': currColor,
+              'color': '#fff'
+           }).addClass('external-event')
+           event.html(val)
+           $('#external-events').prepend(event)
+           ini_events(event)
+           $('#new-event').val('')
+        })
+     })
+  </script>
+  @endpush

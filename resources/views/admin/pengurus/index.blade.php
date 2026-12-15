@@ -6,10 +6,11 @@
       <div class="card">
          <div class="card-header">
             <a href="{{ route('pengurus.create') }}" class="btn btn-success"> <i class="fas fa-plus-circle"></i> Tambah </a>
+            <a href="{{ route('pengurus.cetak') }}" target="_blank" class="btn btn-secondary float-right"> <i class="fas fa-print"></i> Print </a>
          </div>
          <div class="card-body">
             <div class="table-responsive">
-            <table id="example1" class="table table-bordered table-hover">
+            <table id="tabel1" class="table table-bordered table-hover">
                <thead>
                   <tr>
                      <th width="7%" class="text-center">No</th>

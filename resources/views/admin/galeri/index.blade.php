@@ -8,7 +8,7 @@
             <a href="{{ route('galeri.create') }}" class="btn btn-success"> <i class="fas fa-plus-circle"></i> Tambah </a>
          </div>
          <div class="card-body">
-            <table class="table table-bordered table-hover">
+            <table class="table table-bordered table-hover" id="tabel1">
                <thead>
                   <tr>
                      <th width="5%">No</th>

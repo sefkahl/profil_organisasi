@@ -1,5 +1,7 @@
 <?php
 namespace App\Providers;
+
+use App\Models\Agenda;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Gate;
@@ -22,12 +24,13 @@ class AppServiceProvider extends ServiceProvider
     {
         View::share([
             'header'        => Header::first(),
-           'pengurus'       => Pengurus::where('status', 'Aktif')->get(),
+            'pengurus'       => Pengurus::where('status', 'Aktif')->get(),
             'divisi'        => Divisi::all(),
             'jabatan'       => Jabatan::all(),
             'prodi'         => ProgramStudi::all(),
             'proker'        => ProgramKerja::all(),
             'profil'        => Profil::first(),
+            // 'agenda'         => Agenda::first(),
         ]);
 
         Gate::before(function ($user, $ability) {

@@ -1,6 +1,12 @@
+<style>
+    .nav-icon.fa-circle {
+      font-size: 12px !important;
+   }
+</style>
+
 <aside class="main-sidebar sidebar-dark-primary">
    <a href="{{ route('dashboard') }}" class="brand-link">
-      <img src="{{ asset('template/dist/img/profilauth.png') }}" alt="Logo" class="brand-image img-circle">
+      <img src="" style="margin-left: 12px" height="40" width="40" alt="Logo" class="img-fluid img-circle">
       <span class="brand-text text-success">
          SISTEM ORGANISASI
       </span>
@@ -157,6 +163,17 @@
                   @endcan
                </ul>
             </li>
+
+           @can('agenda')
+           <li class="nav-item">
+            <a href="{{ route('agenda.index') }}" class="nav-link">
+              <i class="fas fa-calendar-check nav-icon"></i>
+
+                  <p>Agenda Kegiatan</p>
+               </a>
+            </li>
+            @endcan
+
            @can('laporan')<li class="nav-item">
             <a href="{{ route('laporan.index') }}" class="nav-link"><i class="nav-icon fas fa-file"></i>
                   <p>laporan</p>

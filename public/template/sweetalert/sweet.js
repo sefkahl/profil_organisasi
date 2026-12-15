@@ -38,14 +38,14 @@ document.addEventListener('click', function(e) {
         e.preventDefault();
 
         Swal.fire({
-            title: 'Hapus Data?',
+            title: 'Yakin Hapus  Data?',
             text: tombol.dataset.jenis + ' : ' + tombol.dataset.nama,
             icon: 'question',
             showCancelButton: true,
             confirmButtonText: 'Ya, hapus!',
             cancelButtonText: 'Batal',
             confirmButtonColor: '#dc3545',
-            cancelButtonColor: '#6c757d'
+            cancelButtonColor: '#7d6c70'
 
         }).then((result) => {
 

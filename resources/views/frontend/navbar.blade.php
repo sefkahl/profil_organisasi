@@ -10,7 +10,7 @@
      </button>
      <div class="collapse navbar-collapse" id="navbarCollapse">
          <div class="navbar-nav ms-auto p-4 p-lg-0">
-             <a href=" {{route('beranda')}} " class="nav-item nav-link ">Home</a>
+             <a href=" {{route('beranda')}} " class="nav-item nav-link ">Beranda</a>
              <a href="{{route('tentang_kami')}}" class="nav-item nav-link">Tentang Kami</a>
              <a href="match.html" class="nav-item nav-link">Kepengurusan</a>
              <a href="team.html" class="nav-item nav-link">Program Kerja</a>
@@ -25,6 +25,7 @@
              </div>
              <a href="contact.html" class="nav-item nav-link">Kontak</a>
          </div>
-         <a href="{{route('login')}}" class="btn btn-primary py-2 px-lg-4 d-none d-lg-block">Login</a>
+         <a href="{{route('login')}}" class="btn btn-success rounded-5 py-1 px-3d-none d-lg-block"><i class="fas fa-sign-in-alt"></i>
+ Masuk</a>
      </div>
  </nav>

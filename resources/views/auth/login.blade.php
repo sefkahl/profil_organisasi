@@ -55,7 +55,7 @@
                 <span class="divider">IStay Connected With Us</span>
                 <div class="socials">
                     <a href="#" class="btn-social"><i class="fa-brands fa-tiktok"></i> Tiktok</a>
-                    <a href="#" class="btn-social"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    <a href="#" class=" btn-social-ig"><i class="fa-brands fa-instagram"></i> Instagram</a>
                 </div>
                 <span class="copy">&copy; 2026-2027</span>
             </div>

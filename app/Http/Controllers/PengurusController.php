@@ -16,6 +16,11 @@ class PengurusController extends Controller
       $pengurus = Pengurus::all();
       return view('admin.pengurus.index', compact('pengurus'));
    }
+   public function cetak()
+   {
+      $pengurus = Pengurus::get();
+      return view('admin.pengurus.cetak', compact('pengurus'));
+   }
 
    public function create()
    {

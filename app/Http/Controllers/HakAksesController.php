@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers;
+
 use App\Models\Role;
 use App\Models\Permission;
 use Illuminate\Http\Request;
@@ -47,7 +49,7 @@ class HakAksesController extends Controller
     // MENAMPILKAN DATA ROLE
     public function index()
     {
-        $roles = Role::with('permissions')->get();
+        $roles = Role::with('permissions')->withCount('users')->get();
 
         return view('admin.hak-akses.index', compact('roles'));
     }
@@ -133,9 +135,15 @@ class HakAksesController extends Controller
     {
         $role = Role::findOrFail($id);
 
-        if (in_array(strtolower($role->nama_role), ['admin', 'petugas'])) {
+        if ($role->id == 6) {
             return redirect()->route('hak-akses.index')
-                ->with('error', 'Role bawaan tidak boleh dihapus!');
+                ->with('error', 'Role Ini  tidak boleh dihapus!');
+        }
+        $digunakan = \App\Models\User::where('role_id', $role->id)->exists();
+
+        if ($digunakan) {
+            return redirect()->route('hak-akses.index')
+                ->with('error', 'Role tidak bisa dihapus karena sedang digunakan oleh pengguna!');
         }
 
         $role->delete();

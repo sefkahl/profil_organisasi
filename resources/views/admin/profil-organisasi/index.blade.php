@@ -15,7 +15,7 @@
 
          <div class="card-body">
             <div class="table-responsive">
-            <table class="table table-bordered table-hover">
+            <table id="tebel1" class="table table-bordered table-hover">
                <thead>
                   <tr>
                      <th width="5%">No</th>
@@ -50,8 +50,8 @@
                               <a href="#" data-toggle="modal" data-target="#visi{{ $item->id }}">Selengkapnya</a>
                            @endif
                         </td>
-                        <td>
-                           {{ Str::limit($item->misi, 20, '...') }}
+                        <td> 1.
+                           {{ Str::limit(strip_tags($item->misi), 20, '...') }}
                            @if (strlen($item->misi) > 20)
                               <a href="#" data-toggle="modal" data-target="#misi{{ $item->id }}">Selengkapnya</a>
                            @endif
@@ -70,9 +70,7 @@
                               @csrf
                               @method('DELETE')
 
-                              <button type="button" class="btn btn-danger btn-hapus"
-                                 data-jenis="Profil Organisasi"
-                                 data-nama="Profil Organisasi">
+                              <button type="button" class="btn btn-danger btn-hapus" data-jenis="Profil Organisasi" data-nama="Profil Organisasi">
                                  <i class="fas fa-trash"></i>
                               </button>
                            </form>
@@ -124,7 +122,7 @@
                                  </button>
                               </div>
                               <div class="modal-body">
-                                 {{ $item->misi }}
+                                 {!! $item->misi !!}
                               </div>
                            </div>
                         </div>

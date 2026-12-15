@@ -13,7 +13,7 @@
          </div>
 
          <div class="card-body">
-            <table class="table table-bordered table-hover">
+            <table id="tabel1" class="table table-bordered table-hover">
                <thead>
                   <tr>
                      <th width="5%">No</th>

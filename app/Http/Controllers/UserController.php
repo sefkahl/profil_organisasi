@@ -10,14 +10,18 @@ class UserController extends Controller
 {
     public function index()
     {
-        $user = User::with('roleData')
-            ->where('role_id', '!=', 6)
+       $user = User::with('roleData')
+        ->when(auth()->user()->role_id != 6, function ($query) {
+            $query->where('role_id', '!=', 6);
+        })
             ->get();
         return view('admin.user.index', compact('user'));
     }
     public function create()
     {
-        $roles = Role::where('id', '!=', 6)
+        $roles = Role::when(auth()->user()->role_id != 6, function ($query) {
+        $query->where('id', '!=', 6);
+    })
             ->orderBy('nama_role', 'asc')
             ->get();
 
@@ -63,8 +67,9 @@ class UserController extends Controller
     public function edit($id)
     {
         $user = User::findOrFail($id);
-
-        $roles = Role::where('id', '!=', 6)
+        $roles = Role::when(auth()->user()->role_id != 6, function ($query) {
+        $query->where('id', '!=', 6);
+    })
             ->orderBy('nama_role', 'asc')
             ->get();
 

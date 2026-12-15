@@ -19,4 +19,7 @@ class Role extends Model
             'role_permissions'
         )->withTimestamps();
     }
+    public function users() {
+        return $this->hasMany(\App\Models\User::class, 'role_id');
+    }
 }

@@ -8,7 +8,7 @@
             <a href="{{ route('user.create') }}" class="btn btn-success"> <i class="fas fa-plus-circle"></i> Tambah</a>
          </div>
          <div class="card-body">
-            <table id="example1" class="table table-bordered table-hover">
+            <table id="tabel1" class="table table-bordered table-hover">
                <thead>
                   <tr>
                      <th width="7%" class="text-center">No</th>
