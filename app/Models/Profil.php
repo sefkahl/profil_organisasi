@@ -13,5 +13,6 @@ class Profil extends Model
         'misi',
         'tujuan',
         'foto',
+        'foto_sejarah',
     ];
 }

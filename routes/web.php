@@ -14,6 +14,7 @@
       use App\Http\Controllers\ProfilController;
       use App\Http\Controllers\ProgramKerjaController;
       use App\Http\Controllers\ProgramStudiController;
+      use App\Http\Controllers\SearchController;
       use App\Http\Controllers\UserController;
       use App\Models\Pengurus;
       use Illuminate\Support\Facades\Auth;
@@ -29,6 +30,7 @@
 
         return 'Halaman Berhasil di optimize';
     });
+Route::get('/pencarian', [SearchController::class, 'index'])->name('pencarian');    
 // LOGIN
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
@@ -91,9 +93,10 @@ Route::delete('/header/{id}', [HeaderController::class, 'destroy'])->name('heade
 // FRONTEND
 Route::get('/', [HomeController::class, 'frontend'])->name('beranda');
 Route::get('/tentang_kami', function () {return view('frontend.tentang_kami');})->name('tentang_kami');
-Route::get('/program_kerja', function () { return view('frontend.program_kerja');})->name('program_kerja');
 Route::get('/kontak', function () {return view('frontend.kontak');})->name('kontak');
-Route::get('/visi_misi', function () {return view('frontend.visi_misi');})->name('visi_misi');
+Route::get('/proker', function () {return view('frontend.program-kerja');})->name('proker');
+Route::get('/kepengurusan', function () {return view('frontend.kepengurusan');})->name('kepengurusan');
+
 // BERITA
 Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
 Route::post('/berita', [BeritaController::class, 'store'])->name('berita.store');

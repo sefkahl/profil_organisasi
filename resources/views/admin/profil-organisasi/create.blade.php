@@ -10,14 +10,19 @@
                <form method="POST" action="{{ route('profil-organisasi.store') }}" enctype="multipart/form-data">
                   @csrf
                   <div class="form-row mt-3">
-                     <div class="form-group col-md-12">
-                        <label>Foto</label>
+                     <div class="form-group col-md-6">
+                        <label>Foto Backgroung</label> <small class="text-success ml-3">Pilih Foto Untuk background Header Tentang Kami</small>
                         <input type="file" class="form-control" name="foto" accept=".jpg,.jpeg,.png">
                      </div>
+                      <div class="form-group col-md-6">
+                        <label>Foto Sejarah</label> <small class="text-success ml-3">Pilih Foto Untuk Sejarah Organisasi</small>
+                        <input type="file" class="form-control" name="foto_sejarah" accept=".jpg,.jpeg,.png">
+                     </div> 
                      <div class="form-group col-md-12">
                         <label>Sejarah Organisasi</label>
                         <textarea name="sejarah" class="form-control" rows="3" placeholder="Masukkan Sejarah Organisasi" maxlength="5000" required>{{ old('sejarah') }}</textarea>
                      </div>
+                    
                      <div class="form-group col-md-12">
                         <label>Visi Organisasi</label>
                         <textarea name="visi" class="form-control" rows="3" placeholder="Masukkan Visi Organisasi" maxlength="2000" required>{{ old('visi') }}</textarea>

@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SEVKA CODING | @yield('title')</title>
-    <link rel="icon" type="image/png" href="{{ asset('template/dist/img/logo.png') }}">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
     <link rel="stylesheet" href="{{ asset('template/plugins/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
@@ -16,6 +15,7 @@
     <link rel="stylesheet" href="{{ asset('template/plugins/fullcalendar-timegrid/main.min.css') }}">
     <link rel="stylesheet" href="{{ asset('template/plugins/fullcalendar-bootstrap/main.min.css') }}">
     <link rel="stylesheet" href="{{ asset('template/plugins/datatables-bs4/css/dataTables.bootstrap4.css') }}">
+    <link rel="stylesheet" href="{{ asset('template/plugins/summernote/summernote-bs4.min.css') }}">
     <link rel="stylesheet" href="{{ asset('template/dist/css/adminlte.min.css') }}">
 </head>
    <style>
@@ -63,31 +63,20 @@
 {{-- jQuery --}}
 <script src="{{ asset('template/plugins/jquery/jquery.min.js') }}"></script>
 <script src="{{ asset('template/plugins/jquery-ui/jquery-ui.min.js') }}"></script>
-
-{{-- Bootstrap --}}
 <script src="{{ asset('template/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-
-{{-- DataTables --}}
 <script src="{{ asset('template/plugins/datatables/jquery.dataTables.js') }}"></script>
 <script src="{{ asset('template/plugins/datatables-bs4/js/dataTables.bootstrap4.js') }}"></script>
-
-{{-- Moment --}}
 <script src="{{ asset('template/plugins/moment/moment.min.js') }}"></script>
-
-{{-- AdminLTE Plugins --}}
 <script src="{{ asset('template/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
-
-{{-- SweetAlert --}}
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="{{ asset('template/sweetalert/sweet.js') }}"></script>
-
-{{-- AdminLTE --}}
 <script src="{{ asset('template/dist/js/adminlte.js') }}"></script>
-<!-- FullCalendar -->
-@include('layouts.calender')
-<!-- Dashboard -->
-<script src="{{ asset('template/dist/js/pages/dashboard.js') }}"></script>
-    
+<script src="{{asset('template/plugins/fullcalendar/main.min.js')}}"></script>
+<script src="{{asset('template/plugins/fullcalendar-daygrid/main.min.js')}}"></script>
+<script src="{{asset('template/plugins/fullcalendar-timegrid/main.min.js')}}"></script>
+<script src="{{asset('template/plugins/fullcalendar-interaction/main.min.js')}}"></script>
+<script src="{{asset('template/plugins/fullcalendar-bootstrap/main.min.js')}}"></script>
+<script src="{{ asset('template/plugins/summernote/summernote-bs4.min.js') }}"></script>
 
     @include('layouts.alert')
     <script>
@@ -95,7 +84,6 @@
     </script>
     <script>
   $(function () {
-    // Summernote
     $('.textarea').summernote()
   })
 </script>

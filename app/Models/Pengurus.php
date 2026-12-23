@@ -4,7 +4,6 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\ProgramStudi;
 use App\Models\Divisi;
 use App\Models\Jabatan;
-
 class Pengurus extends Model
 {
     protected $table = 'tbl_pengurus';
@@ -18,7 +17,10 @@ class Pengurus extends Model
         'jabatan_id',
         'angkatan',
         'status',
-        'no_hp'
+        'no_hp',
+        'url_tiktok',
+        'url_instagram',
+        'url_facebook'
     ];
 
     // Relasi Program Studi

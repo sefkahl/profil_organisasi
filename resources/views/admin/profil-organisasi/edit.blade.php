@@ -18,8 +18,13 @@
 
                   <div class="form-row mt-3">
                      <div class="form-group col-md-6">
-                        <label>Foto </label>
+                        <label>Foto Background</label> <small class="text-success ml-3">Pilih Foto Untuk backgroung Tentang Kami</small>
                         <input type="file" class="form-control" name="foto" accept=".jpg,.jpeg,.png">
+                        <small>Pilih foto jika ingin mengganti foto. File JPG, JPEG, PNG.</small>
+                     </div>
+                     <div class="form-group col-md-6">
+                        <label>Foto Sejarah </label> <small class="text-success ml-3">Pilih Foto Untuk Sejarah Organisasi</small>
+                        <input type="file" class="form-control" name="foto_sejarah" accept=".jpg,.jpeg,.png">
                         <small>Pilih foto jika ingin mengganti foto. File JPG, JPEG, PNG.</small>
                      </div>
                      <div class="form-group col-md-12">
@@ -34,7 +39,7 @@
                      </div>
                         <div class="card-body pad col-md-12">
                         <label for="label">Misi Organisasi</label>
-                        <textarea class="textarea" name="misi" placeholder="Masukan Misi Organisasi" maxlength="2000" required style="width: 100%; height: 300px; font-size: 14px; line-height: 18px; border: 1px solid #dddddd; padding: 3px;">{{ old('misi', $profil->misi)}}</textarea>
+                        <textarea class="textarea" name="misi" placeholder="Masukan Misi Organisasi" maxlength="2000" required style="width: 100%; height: 100px; font-size: 14px; line-height: 18px; border: 1px solid #dddddd; padding: 3px;">{{ old('misi', $profil->misi)}}</textarea>
                         </div>
                      <div class="form-group col-md-12">
                         <label>Tujuan Organisasi</label>

@@ -6,7 +6,6 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="" name="keywords">
     <meta content="" name="description">
-    <link href="img/favicon.ico" rel="icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito&family=Raleway:wght@700&display=swap" rel="stylesheet">
@@ -22,7 +21,7 @@
     </div>
     <nav class="navbar navbar-expand-lg bg-secondary navbar-dark sticky-top py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
         <a href="index.html" class="navbar-brand d-flex align-items-center ms-4 ms-lg-0">
-            <img class="img-fluid" src="img/logo.png" alt="" style="height: 60px;">
+            <img class="img-fluid" src="" alt="" style="height: 60px;">
             <h2 class="text-primary ms-2 mb-0">Aurelia FC</h2>
         </a>
         <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -71,7 +70,7 @@
             <div class="row g-4">
                 <div class="col-lg-3 col-md-6 wow fadeIn" data-wow-delay="0.1s">
                     <div class="highlight-item position-relative overflow-hidden rounded mb-2">
-                        <img class="img-fluid w-100" src="img/highlight-1.jpg" alt="">
+                        <img class="img-fluid w-100" src=".jpg" alt="">
                         <a class="highlight-overlay text-decoration-none" href="">
                             <small>January 01, 2045</small>
                             <h4 class="lh-base text-white mb-3">A Dramatic Night in Madrid</h4>
@@ -81,7 +80,7 @@
                 </div>
                 <div class="col-lg-3 col-md-6 wow fadeIn" data-wow-delay="0.3s">
                     <div class="highlight-item position-relative overflow-hidden rounded mb-2">
-                        <img class="img-fluid w-100" src="img/highlight-2.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <a class="highlight-overlay text-decoration-none" href="">
                             <small>January 01, 2045</small>
                             <h4 class="lh-base text-white mb-3">Three Goals. Three Points.</h4>
@@ -91,7 +90,7 @@
                 </div>
                 <div class="col-lg-3 col-md-6 wow fadeIn" data-wow-delay="0.5s">
                     <div class="highlight-item position-relative overflow-hidden rounded mb-2">
-                        <img class="img-fluid w-100" src="img/highlight-3.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <a class="highlight-overlay text-decoration-none" href="">
                             <small>January 01, 2045</small>
                             <h4 class="lh-base text-white mb-3">The Lions Roar at Home</h4>
@@ -101,7 +100,7 @@
                 </div>
                 <div class="col-lg-3 col-md-6 wow fadeIn" data-wow-delay="0.7s">
                     <div class="highlight-item position-relative overflow-hidden rounded mb-2">
-                        <img class="img-fluid w-100" src="img/highlight-4.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <a class="highlight-overlay text-decoration-none" href="">
                             <small>January 01, 2045</small>
                             <h4 class="lh-base text-white mb-3">A Stunning European Comeback</h4>

@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 09, 2026 at 02:12 PM
--- Server version: 8.0.30
--- PHP Version: 8.3.36
+-- Waktu pembuatan: 23 Des 2026 pada 06.49
+-- Versi server: 8.0.30
+-- Versi PHP: 8.3.36
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `db_laravel`
+-- Basis data: `db_laravel`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `cache`
+-- Struktur dari tabel `cache`
 --
 
 CREATE TABLE `cache` (
@@ -36,7 +36,7 @@ CREATE TABLE `cache` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `cache_locks`
+-- Struktur dari tabel `cache_locks`
 --
 
 CREATE TABLE `cache_locks` (
@@ -48,7 +48,7 @@ CREATE TABLE `cache_locks` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `failed_jobs`
+-- Struktur dari tabel `failed_jobs`
 --
 
 CREATE TABLE `failed_jobs` (
@@ -64,7 +64,7 @@ CREATE TABLE `failed_jobs` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `galeris`
+-- Struktur dari tabel `galeris`
 --
 
 CREATE TABLE `galeris` (
@@ -81,7 +81,7 @@ CREATE TABLE `galeris` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `jobs`
+-- Struktur dari tabel `jobs`
 --
 
 CREATE TABLE `jobs` (
@@ -97,7 +97,7 @@ CREATE TABLE `jobs` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `job_batches`
+-- Struktur dari tabel `job_batches`
 --
 
 CREATE TABLE `job_batches` (
@@ -116,7 +116,7 @@ CREATE TABLE `job_batches` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `migrations`
+-- Struktur dari tabel `migrations`
 --
 
 CREATE TABLE `migrations` (
@@ -126,7 +126,7 @@ CREATE TABLE `migrations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `migrations`
+-- Dumping data untuk tabel `migrations`
 --
 
 INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
@@ -140,12 +140,13 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (8, '2026_12_05_143910_create_roles_table', 6),
 (9, '2026_12_05_143950_create_permissions_table', 6),
 (10, '2026_12_05_144021_create_role_permissions_table', 6),
-(11, '2026_12_05_144057_add_role_id_to_users_table', 6);
+(11, '2026_12_05_144057_add_role_id_to_users_table', 6),
+(12, '2026_12_15_023432_create_tbl_agenda_table', 7);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `password_reset_tokens`
+-- Struktur dari tabel `password_reset_tokens`
 --
 
 CREATE TABLE `password_reset_tokens` (
@@ -157,7 +158,7 @@ CREATE TABLE `password_reset_tokens` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `permissions`
+-- Struktur dari tabel `permissions`
 --
 
 CREATE TABLE `permissions` (
@@ -170,7 +171,7 @@ CREATE TABLE `permissions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `permissions`
+-- Dumping data untuk tabel `permissions`
 --
 
 INSERT INTO `permissions` (`id`, `nama_permission`, `nama_menu`, `aksi`, `created_at`, `updated_at`) VALUES
@@ -230,12 +231,13 @@ INSERT INTO `permissions` (`id`, `nama_permission`, `nama_menu`, `aksi`, `create
 (54, 'profil-organisasi', 'Tentang Kami', 'view', '2026-12-05 09:38:18', '2026-12-09 01:30:41'),
 (55, 'galeri', 'Galeri', 'view', '2026-12-05 09:38:18', '2026-12-05 09:38:18'),
 (56, 'hak-akses', 'Hak Akses', 'view', '2026-12-05 10:15:45', '2026-12-05 10:15:45'),
-(57, 'laporan', 'Laporan', 'view', '2026-12-06 07:38:42', '2026-12-06 07:38:42');
+(57, 'laporan', 'Laporan', 'view', '2026-12-06 07:38:42', '2026-12-06 07:38:42'),
+(58, 'agenda', 'agenda', 'view', '2026-12-14 01:03:49', '2026-12-14 01:25:03');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `roles`
+-- Struktur dari tabel `roles`
 --
 
 CREATE TABLE `roles` (
@@ -247,18 +249,17 @@ CREATE TABLE `roles` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `roles`
+-- Dumping data untuk tabel `roles`
 --
 
 INSERT INTO `roles` (`id`, `nama_role`, `keterangan`, `created_at`, `updated_at`) VALUES
 (6, 'super admin', 'mengeloal semua data', '2026-12-05 10:30:36', '2026-12-05 11:50:44'),
-(7, 'Admin', 'admin', '2026-12-05 13:12:33', '2026-12-05 13:12:33'),
-(8, 'bendahara', 'Mengelola Keuangan', '2026-12-05 13:54:43', '2026-12-05 13:58:25');
+(7, 'Admin', 'admin', '2026-12-05 13:12:33', '2026-12-05 13:12:33');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `role_permissions`
+-- Struktur dari tabel `role_permissions`
 --
 
 CREATE TABLE `role_permissions` (
@@ -270,7 +271,7 @@ CREATE TABLE `role_permissions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `role_permissions`
+-- Dumping data untuk tabel `role_permissions`
 --
 
 INSERT INTO `role_permissions` (`id`, `role_id`, `permission_id`, `created_at`, `updated_at`) VALUES
@@ -297,22 +298,13 @@ INSERT INTO `role_permissions` (`id`, `role_id`, `permission_id`, `created_at`, 
 (62, 7, 46, '2026-12-05 13:14:32', '2026-12-05 13:14:32'),
 (63, 7, 55, '2026-12-05 13:14:32', '2026-12-05 13:14:32'),
 (64, 7, 47, '2026-12-05 13:14:32', '2026-12-05 13:14:32'),
-(65, 8, 45, '2026-12-05 13:54:43', '2026-12-05 13:54:43'),
-(66, 8, 48, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(67, 8, 49, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(68, 8, 50, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(70, 8, 55, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(72, 8, 52, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(73, 8, 53, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(74, 8, 54, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(75, 8, 51, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(76, 8, 47, '2026-12-05 13:54:44', '2026-12-05 13:54:44'),
-(77, 6, 57, '2026-12-06 07:38:49', '2026-12-06 07:38:49');
+(77, 6, 57, '2026-12-06 07:38:49', '2026-12-06 07:38:49'),
+(78, 6, 58, '2026-12-14 01:25:26', '2026-12-14 01:25:26');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `sessions`
+-- Struktur dari tabel `sessions`
 --
 
 CREATE TABLE `sessions` (
@@ -325,7 +317,7 @@ CREATE TABLE `sessions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `sessions`
+-- Dumping data untuk tabel `sessions`
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
@@ -336,7 +328,36 @@ INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_berita`
+-- Struktur dari tabel `tbl_agenda`
+--
+
+CREATE TABLE `tbl_agenda` (
+  `id` bigint UNSIGNED NOT NULL,
+  `nama_agenda` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tanggal_mulai` date NOT NULL,
+  `tanggal_selesai` date DEFAULT NULL,
+  `waktu_mulai` time DEFAULT NULL,
+  `waktu_selesai` time DEFAULT NULL,
+  `lokasi` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `deskripsi` text COLLATE utf8mb4_unicode_ci,
+  `warna` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '#3c8dbc',
+  `status` enum('Akan Datang','Sedang Berlangsung','Selesai') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Akan Datang',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `tbl_agenda`
+--
+
+INSERT INTO `tbl_agenda` (`id`, `nama_agenda`, `tanggal_mulai`, `tanggal_selesai`, `waktu_mulai`, `waktu_selesai`, `lokasi`, `deskripsi`, `warna`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'Wrokshop', '2026-12-28', '2027-01-01', '16:18:00', '15:18:00', 'IGD', 'oke', '#7fda10', 'Sedang Berlangsung', '2026-12-15 01:18:03', '2026-12-15 07:24:41'),
+(2, 'Rapat Kerja', '2027-10-15', NULL, '00:41:00', '21:01:00', 'Ruang SIMRS', 'Evaluasi pelaksanaan program kerja dan pembahasan kendala setiap divisi.', '#0f0f10', 'Sedang Berlangsung', '2026-12-15 06:02:01', '2026-12-18 10:40:34');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `tbl_berita`
 --
 
 CREATE TABLE `tbl_berita` (
@@ -352,7 +373,7 @@ CREATE TABLE `tbl_berita` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `tbl_berita`
+-- Dumping data untuk tabel `tbl_berita`
 --
 
 INSERT INTO `tbl_berita` (`id`, `judul_berita`, `gambar`, `isi_berita`, `penulis`, `tanggal_publikasi`, `status`, `created_at`, `updated_at`) VALUES
@@ -361,7 +382,7 @@ INSERT INTO `tbl_berita` (`id`, `judul_berita`, `gambar`, `isi_berita`, `penulis
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_divisi`
+-- Struktur dari tabel `tbl_divisi`
 --
 
 CREATE TABLE `tbl_divisi` (
@@ -373,7 +394,7 @@ CREATE TABLE `tbl_divisi` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `tbl_divisi`
+-- Dumping data untuk tabel `tbl_divisi`
 --
 
 INSERT INTO `tbl_divisi` (`id`, `nama_divisi`, `deskripsi`, `created_at`, `updated_at`) VALUES
@@ -387,7 +408,7 @@ INSERT INTO `tbl_divisi` (`id`, `nama_divisi`, `deskripsi`, `created_at`, `updat
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_header`
+-- Struktur dari tabel `tbl_header`
 --
 
 CREATE TABLE `tbl_header` (
@@ -404,7 +425,7 @@ CREATE TABLE `tbl_header` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `tbl_header`
+-- Dumping data untuk tabel `tbl_header`
 --
 
 INSERT INTO `tbl_header` (`id`, `nama_organisasi`, `nama_universitas`, `judul_header`, `deskripsi_header`, `gambar_header`, `gambar_profil`, `status`, `created_at`, `updated_at`) VALUES
@@ -413,7 +434,7 @@ INSERT INTO `tbl_header` (`id`, `nama_organisasi`, `nama_universitas`, `judul_he
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_jabatan`
+-- Struktur dari tabel `tbl_jabatan`
 --
 
 CREATE TABLE `tbl_jabatan` (
@@ -425,7 +446,7 @@ CREATE TABLE `tbl_jabatan` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `tbl_jabatan`
+-- Dumping data untuk tabel `tbl_jabatan`
 --
 
 INSERT INTO `tbl_jabatan` (`id`, `nama_jabatan`, `keterangan`, `created_at`, `updated_at`) VALUES
@@ -436,7 +457,7 @@ INSERT INTO `tbl_jabatan` (`id`, `nama_jabatan`, `keterangan`, `created_at`, `up
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_pengurus`
+-- Struktur dari tabel `tbl_pengurus`
 --
 
 CREATE TABLE `tbl_pengurus` (
@@ -449,23 +470,27 @@ CREATE TABLE `tbl_pengurus` (
   `divisi_id` int NOT NULL,
   `jabatan_id` int NOT NULL,
   `angkatan` year NOT NULL,
+  `url_tiktok` varchar(200) NOT NULL,
+  `url_instagram` varchar(200) NOT NULL,
+  `url_facebook` varchar(200) NOT NULL,
   `status` enum('Aktif','Nonaktif') DEFAULT 'Aktif',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `tbl_pengurus`
+-- Dumping data untuk tabel `tbl_pengurus`
 --
 
-INSERT INTO `tbl_pengurus` (`id`, `nama_lengkap`, `nim`, `foto`, `no_hp`, `program_studi_id`, `divisi_id`, `jabatan_id`, `angkatan`, `status`, `created_at`, `updated_at`) VALUES
-(2, 'sevka Hulu', '2357402049', 'foto-pengurus/MDsUKuD6gObvMT6MSN2FZov26RagJhrvOOlwHUp3.jpg', '08563736178', 9, 10, 2, '2024', 'Aktif', '2026-11-22 11:49:38', '2026-12-08 21:55:28'),
-(6, 'ronaldo', '2448201042', 'foto-pengurus/AzM5XzQUSJxcMwpCmDzxjwEx7JBlTXvvPoxn9k0N.jpg', '082357402040', 9, 12, 3, '2024', 'Aktif', '2026-12-06 11:55:08', '2026-12-06 11:55:08');
+INSERT INTO `tbl_pengurus` (`id`, `nama_lengkap`, `nim`, `foto`, `no_hp`, `program_studi_id`, `divisi_id`, `jabatan_id`, `angkatan`, `url_tiktok`, `url_instagram`, `url_facebook`, `status`, `created_at`, `updated_at`) VALUES
+(2, 'sevka Hulu', '2357402049', 'foto-pengurus/MDsUKuD6gObvMT6MSN2FZov26RagJhrvOOlwHUp3.jpg', '08563736178', 9, 10, 2, '2024', 'https://www.tiktok.com/@szeka_27?is_from_webapp=1&sender_device=pc', 'https://www.tiktok.com/@szeka_27?is_from_webapp=1&sender_device=pc', 'https://www.tiktok.com/@szeka_27?is_from_webapp=1&sender_device=pc', 'Aktif', '2026-11-22 11:49:38', '2026-12-18 17:11:27'),
+(6, 'ronaldo', '2448201042', 'foto-pengurus/AzM5XzQUSJxcMwpCmDzxjwEx7JBlTXvvPoxn9k0N.jpg', '082357402040', 9, 12, 3, '2024', '', '', '', 'Aktif', '2026-12-06 11:55:08', '2026-12-06 11:55:08'),
+(7, 'sevka Hulu', '2448201047', 'foto-pengurus/fhuWqZLaVzQTY0Cj5PWwJ5pOXIT6hRunAxntAWfE.jpg', '08563736179', 9, 10, 2, '2024', 'https://www.tiktok.com/@szeka_27?is_from_webapp=1&sender_device=pc', 'https://www.instagram.com/@szeka_27?is_from_webapp=1&sender_device=pc', 'https://www.faebook.com/@szeka_27?is_from_webapp=1&sender_device=pc', 'Aktif', '2026-12-18 10:18:37', '2026-12-18 10:18:37');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_prodi`
+-- Struktur dari tabel `tbl_prodi`
 --
 
 CREATE TABLE `tbl_prodi` (
@@ -476,7 +501,7 @@ CREATE TABLE `tbl_prodi` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data for table `tbl_prodi`
+-- Dumping data untuk tabel `tbl_prodi`
 --
 
 INSERT INTO `tbl_prodi` (`id`, `program_studi`, `created_at`, `updated_at`) VALUES
@@ -485,7 +510,7 @@ INSERT INTO `tbl_prodi` (`id`, `program_studi`, `created_at`, `updated_at`) VALU
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_profil`
+-- Struktur dari tabel `tbl_profil`
 --
 
 CREATE TABLE `tbl_profil` (
@@ -494,24 +519,23 @@ CREATE TABLE `tbl_profil` (
   `visi` text COLLATE utf8mb4_unicode_ci,
   `misi` text COLLATE utf8mb4_unicode_ci,
   `tujuan` text COLLATE utf8mb4_unicode_ci,
+  `foto_sejarah` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `foto` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `tbl_profil`
+-- Dumping data untuk tabel `tbl_profil`
 --
 
-INSERT INTO `tbl_profil` (`id`, `sejarah`, `visi`, `misi`, `tujuan`, `created_at`, `updated_at`, `foto`) VALUES
-(2, 'Himpunan Mahasiswa Program Studi (HMP) D-III Komputerisasi Akuntansi merupakan organisasi mahasiswa yang menjadi wadah bagi mahasiswa untuk mengembangkan potensi, kreativitas, serta kemampuan dalam bidang akademik maupun nonakademik.\r\n\r\nOrganisasi ini dibentuk sebagai sarana untuk mempererat hubungan antar mahasiswa, meningkatkan rasa kebersamaan, serta membangun jiwa kepemimpinan dan tanggung jawab. Melalui berbagai kegiatan dan program kerja, HMP diharapkan mampu memberikan kontribusi positif bagi mahasiswa, program studi, dan lingkungan kampus.', 'Menjadi organisasi mahasiswa yang aktif, kreatif, inovatif, dan berintegritas dalam membangun mahasiswa yang unggul serta mampu berkontribusi bagi lingkungan akademik dan masyarakat.', '1.Meningkatkan solidaritas dan kebersamaan antar mahasiswa.\r\n2.Mengembangkan potensi, kreativitas, dan kemampuan mahasiswa.\r\n3.Menyelenggarakan kegiatan yang mendukung peningkatan akademik dan nonakademik.\r\n4.Membangun komunikasi dan kerja sama yang baik antara mahasiswa, dosen, dan pihak kampus.\r\n\r\n\r\n\r\nMenumbuhkan jiwa kepemimpinan, tanggung jawab, dan profesionalisme.', 'Menjadi wadah pengembangan minat dan bakat mahasiswa.\r\n\r\n\r\n\r\nMeningkatkan rasa persaudaraan dan kepedulian antar mahasiswa.\r\nMendorong mahasiswa agar aktif dalam kegiatan organisasi.\r\nMembentuk mahasiswa yang disiplin, bertanggung jawab, dan memiliki jiwa kepemimpinan.\r\nMemberikan kontribusi positif bagi kemajuan program studi dan kampus.', '2026-12-06 19:56:20', '2026-12-09 00:58:59', 'img_tentang_kami/3lRs4mktZ9zycJyfkiRFMXQH3HwhbIpI8rTikJqh.jpg'),
-(3, 'hallo', 'hallo', 'hallo', 'hallo', '2026-12-09 00:51:55', '2026-12-09 00:59:41', 'img_tentang_kami/4YVOi5jR06DMFycAOdjnmR2MvktyEs7pldk0hjBo.jpg'),
-(4, 'sejarnya himak uim adalah sebuah orgnisasi yang terdiri dari', 'sejarnya himak uim adalah sebuah orgnisasi yang terdiri dari', 'sejarnya himak uim adalah sebuah orgnisasi yang terdiri dari', 'sejarnya himak uim adalah sebuah orgnisasi yang terdiri dari', '2026-12-09 00:55:18', '2026-12-09 00:55:18', 'img_tentang_kami/2PEeW4b4R8LSeQ2CrH26CgnOttqByT1mcFHZaBXH.jpg');
+INSERT INTO `tbl_profil` (`id`, `sejarah`, `visi`, `misi`, `tujuan`, `foto_sejarah`, `created_at`, `updated_at`, `foto`) VALUES
+(6, 'Organisasi Pemuda Nusantara merupakan organisasi yang dibentuk sebagai wadah untuk mempererat tali persaudaraan, meningkatkan solidaritas, serta mengembangkan potensi dan kemampuan generasi muda.Organisasi ini lahir dari semangat kebersamaan dan kesadaran akan pentingnya peran pemuda dalam pembangunan masyarakat. Melalui organisasi ini, setiap anggota diharapkan dapat berpartisipasi aktif dalam berbagai kegiatan, bertukar gagasan, serta mengembangkan kemampuan kepemimpinan dan tanggung jawab. Seiring perkembangannya, organisasi terus berupaya menjadi wadah yang terbuka, aktif, dan bermanfaat bagi seluruh anggota maupun masyarakat.', 'Terwujudnya organisasi yang solid, berintegritas, demokratis, dan profesional dalam membangun persatuan, mengembangkan potensi anggota, serta memberikan kontribusi positif bagi masyarakat.', '<p><!--comp--><!--for--><!--it--><!--/it--><!--/for--><!--/comp--></p><ol class=\"x12ofw9d\" start=\"1\"><!--comp--><!--for--><!--it--><li><!--comp--><!--for--><!--it--><!--if-->Membangun dan mempererat rasa persaudaraan, solidaritas, serta kekeluargaan antaranggota.<!--/if--><!--/it--><!--/for--><!--/comp--></li><!--/it--><!--it--><li><!--comp--><!--for--><!--it--><!--if-->Meningkatkan kualitas sumber daya manusia melalui kegiatan pendidikan, pelatihan, dan pengembangan kemampuan.<!--/if--><!--/it--><!--/for--><!--/comp--></li><!--/it--><!--it--><li><!--comp--><!--for--><!--it--><!--if-->Menumbuhkan sikap disiplin, tanggung jawab, kejujuran, dan kepemimpinan dalam berorganisasi.<!--/if--><!--/it--><!--/for--><!--/comp--></li><!--/it--><!--it--><li><!--comp--><!--for--><!--it--><!--if-->Mendorong partisipasi aktif anggota dalam setiap kegiatan dan pengambilan keputusan organisasi.<!--/if--><!--/it--><!--/for--><!--/comp--></li><!--/it--><!--it--><li><!--comp--><!--for--><!--it--><!--if-->Mengembangkan kegiatan sosial dan kemasyarakatan sebagai bentuk kepedulian terhadap lingkungan sekitar.<!--/if--><!--/it--><!--/for--><!--/comp--></li><!--/it--><!--it--><li><!--comp--><!--for--><!--it--><!--if-->Menjaga nama baik, kehormatan, serta keberlangsungan organisasi berdasarkan aturan yang berlaku.<!--/if--><!--/it--><!--/for--><!--/comp--></li><!--/it--><!--/for--><!--/comp--></ol>', 'Menjadi wadah untuk menyatukan anggota dalam semangat persaudaraan dan kebersamaan.\r\nMengembangkan potensi, kreativitas, dan kemampuan anggota agar menjadi pribadi yang berkualitas.\r\nMembentuk anggota yang memiliki jiwa kepemimpinan, integritas, dan rasa tanggung jawab.\r\nMeningkatkan kepedulian dan partisipasi anggota terhadap kegiatan sosial dan kemasyarakatan.\r\nMenciptakan lingkungan organisasi yang harmonis, demokratis, dan saling menghargai.\r\nMewujudkan organisasi yang aktif, mandiri, berkelanjutan, dan memberikan manfaat bagi masyarakat.', 'img_tentang_kami/foto_sejarah/bkPHlPWgGSINOILboKITeXCH0zoQFvqVIm5ypSLO.jpg', '2026-12-19 13:08:20', '2026-12-19 13:08:20', 'img_tentang_kami/foto_header/Va0ILFZiehVTQMJQd7BleYggSakheN0jYsYLzqYN.jpg');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `tbl_program_kerja`
+-- Struktur dari tabel `tbl_program_kerja`
 --
 
 CREATE TABLE `tbl_program_kerja` (
@@ -527,7 +551,7 @@ CREATE TABLE `tbl_program_kerja` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `tbl_program_kerja`
+-- Dumping data untuk tabel `tbl_program_kerja`
 --
 
 INSERT INTO `tbl_program_kerja` (`id`, `nama_program`, `deskripsi`, `tujuan`, `tanggal_pelaksanaan`, `lokasi`, `status`, `created_at`, `updated_at`) VALUES
@@ -536,7 +560,7 @@ INSERT INTO `tbl_program_kerja` (`id`, `nama_program`, `deskripsi`, `tujuan`, `t
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Struktur dari tabel `users`
 --
 
 CREATE TABLE `users` (
@@ -553,84 +577,84 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `users`
+-- Dumping data untuk tabel `users`
 --
 
 INSERT INTO `users` (`id`, `username`, `email`, `email_verified_at`, `role_id`, `status`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'sevka hulu', 'paskahprasetia5@gmail.com', NULL, 6, 'aktif', '$2y$12$.b/Ucw6GxJ.KGNoSmqCus.URXQVKG2OUPKZ/Vj.LJlywDF.aDbA4S', 'R7Vw59W0AfOnFOypr40fNeET5gIOcmzLGxef3rRPztRbZ8yF6o2svyZ7wWZv', '2026-12-05 13:13:25', '2026-12-05 13:20:21'),
+(1, 'Sevka Hulu', 'superadmin@gmail.com', NULL, 6, 'aktif', '$2y$12$s9ZdR6rjwlXzb8IroqwxXu1voOJCDHFlpKkgLx/hdzfIsfqbne8pG', 'R7Vw59W0AfOnFOypr40fNeET5gIOcmzLGxef3rRPztRbZ8yF6o2svyZ7wWZv', '2026-12-05 13:13:25', '2026-12-18 11:40:34'),
 (19, 'admin', 'admin@gmail.com', NULL, 7, 'aktif', '$2y$12$YeF3/GV/hciukjyp6dcn5OyRVkrLBCLoAXEpIVSI8v/q45lWkL08i', NULL, '2026-12-05 13:29:47', '2026-12-05 13:29:47'),
-(20, 'bendahar', 'bendahara@gmail.com', NULL, 8, 'aktif', '$2y$12$adwnqt8ogw0ufwM2UUwwNO8weqR/dq5dssEZnyOKCbPxkirwON/iW', NULL, '2026-12-05 13:59:39', '2026-12-05 13:59:39');
+(20, 'bendahar', 'bendahara@gmail.com', NULL, 7, 'aktif', '$2y$12$adwnqt8ogw0ufwM2UUwwNO8weqR/dq5dssEZnyOKCbPxkirwON/iW', NULL, '2026-12-05 13:59:39', '2026-12-13 11:24:33');
 
 --
--- Indexes for dumped tables
+-- Indeks untuk tabel yang dibuang
 --
 
 --
--- Indexes for table `cache`
+-- Indeks untuk tabel `cache`
 --
 ALTER TABLE `cache`
   ADD PRIMARY KEY (`key`);
 
 --
--- Indexes for table `cache_locks`
+-- Indeks untuk tabel `cache_locks`
 --
 ALTER TABLE `cache_locks`
   ADD PRIMARY KEY (`key`);
 
 --
--- Indexes for table `failed_jobs`
+-- Indeks untuk tabel `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
 
 --
--- Indexes for table `galeris`
+-- Indeks untuk tabel `galeris`
 --
 ALTER TABLE `galeris`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `jobs`
+-- Indeks untuk tabel `jobs`
 --
 ALTER TABLE `jobs`
   ADD PRIMARY KEY (`id`),
   ADD KEY `jobs_queue_index` (`queue`);
 
 --
--- Indexes for table `job_batches`
+-- Indeks untuk tabel `job_batches`
 --
 ALTER TABLE `job_batches`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `migrations`
+-- Indeks untuk tabel `migrations`
 --
 ALTER TABLE `migrations`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `password_reset_tokens`
+-- Indeks untuk tabel `password_reset_tokens`
 --
 ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
 
 --
--- Indexes for table `permissions`
+-- Indeks untuk tabel `permissions`
 --
 ALTER TABLE `permissions`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `permissions_nama_permission_unique` (`nama_permission`);
 
 --
--- Indexes for table `roles`
+-- Indeks untuk tabel `roles`
 --
 ALTER TABLE `roles`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `roles_nama_role_unique` (`nama_role`);
 
 --
--- Indexes for table `role_permissions`
+-- Indeks untuk tabel `role_permissions`
 --
 ALTER TABLE `role_permissions`
   ADD PRIMARY KEY (`id`),
@@ -638,7 +662,7 @@ ALTER TABLE `role_permissions`
   ADD KEY `role_permissions_permission_id_foreign` (`permission_id`);
 
 --
--- Indexes for table `sessions`
+-- Indeks untuk tabel `sessions`
 --
 ALTER TABLE `sessions`
   ADD PRIMARY KEY (`id`),
@@ -646,55 +670,61 @@ ALTER TABLE `sessions`
   ADD KEY `sessions_last_activity_index` (`last_activity`);
 
 --
--- Indexes for table `tbl_berita`
+-- Indeks untuk tabel `tbl_agenda`
+--
+ALTER TABLE `tbl_agenda`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indeks untuk tabel `tbl_berita`
 --
 ALTER TABLE `tbl_berita`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `tbl_divisi`
+-- Indeks untuk tabel `tbl_divisi`
 --
 ALTER TABLE `tbl_divisi`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `tbl_header`
+-- Indeks untuk tabel `tbl_header`
 --
 ALTER TABLE `tbl_header`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `tbl_jabatan`
+-- Indeks untuk tabel `tbl_jabatan`
 --
 ALTER TABLE `tbl_jabatan`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `tbl_pengurus`
+-- Indeks untuk tabel `tbl_pengurus`
 --
 ALTER TABLE `tbl_pengurus`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `tbl_prodi`
+-- Indeks untuk tabel `tbl_prodi`
 --
 ALTER TABLE `tbl_prodi`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `tbl_profil`
+-- Indeks untuk tabel `tbl_profil`
 --
 ALTER TABLE `tbl_profil`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `tbl_program_kerja`
+-- Indeks untuk tabel `tbl_program_kerja`
 --
 ALTER TABLE `tbl_program_kerja`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `users`
+-- Indeks untuk tabel `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
@@ -702,118 +732,124 @@ ALTER TABLE `users`
   ADD KEY `users_role_id_foreign` (`role_id`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT untuk tabel yang dibuang
 --
 
 --
--- AUTO_INCREMENT for table `failed_jobs`
+-- AUTO_INCREMENT untuk tabel `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `galeris`
+-- AUTO_INCREMENT untuk tabel `galeris`
 --
 ALTER TABLE `galeris`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `jobs`
+-- AUTO_INCREMENT untuk tabel `jobs`
 --
 ALTER TABLE `jobs`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `migrations`
+-- AUTO_INCREMENT untuk tabel `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT for table `permissions`
+-- AUTO_INCREMENT untuk tabel `permissions`
 --
 ALTER TABLE `permissions`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=58;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=59;
 
 --
--- AUTO_INCREMENT for table `roles`
+-- AUTO_INCREMENT untuk tabel `roles`
 --
 ALTER TABLE `roles`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT for table `role_permissions`
+-- AUTO_INCREMENT untuk tabel `role_permissions`
 --
 ALTER TABLE `role_permissions`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=78;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=79;
 
 --
--- AUTO_INCREMENT for table `tbl_berita`
+-- AUTO_INCREMENT untuk tabel `tbl_agenda`
+--
+ALTER TABLE `tbl_agenda`
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT untuk tabel `tbl_berita`
 --
 ALTER TABLE `tbl_berita`
   MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT for table `tbl_divisi`
+-- AUTO_INCREMENT untuk tabel `tbl_divisi`
 --
 ALTER TABLE `tbl_divisi`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
--- AUTO_INCREMENT for table `tbl_header`
+-- AUTO_INCREMENT untuk tabel `tbl_header`
 --
 ALTER TABLE `tbl_header`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `tbl_jabatan`
+-- AUTO_INCREMENT untuk tabel `tbl_jabatan`
 --
 ALTER TABLE `tbl_jabatan`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `tbl_pengurus`
+-- AUTO_INCREMENT untuk tabel `tbl_pengurus`
 --
 ALTER TABLE `tbl_pengurus`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
--- AUTO_INCREMENT for table `tbl_prodi`
+-- AUTO_INCREMENT untuk tabel `tbl_prodi`
 --
 ALTER TABLE `tbl_prodi`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
--- AUTO_INCREMENT for table `tbl_profil`
+-- AUTO_INCREMENT untuk tabel `tbl_profil`
 --
 ALTER TABLE `tbl_profil`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `tbl_program_kerja`
+-- AUTO_INCREMENT untuk tabel `tbl_program_kerja`
 --
 ALTER TABLE `tbl_program_kerja`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT untuk tabel `users`
 --
 ALTER TABLE `users`
   MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
--- Constraints for dumped tables
+-- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
 --
 
 --
--- Constraints for table `role_permissions`
+-- Ketidakleluasaan untuk tabel `role_permissions`
 --
 ALTER TABLE `role_permissions`
   ADD CONSTRAINT `role_permissions_permission_id_foreign` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `role_permissions_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `users`
+-- Ketidakleluasaan untuk tabel `users`
 --
 ALTER TABLE `users`
   ADD CONSTRAINT `users_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE SET NULL;

@@ -13,54 +13,21 @@
          <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
             <a href="#" class="dropdown-item">
                <div class="media">
-                  <img src="" alt="User Avatar" class="img-size-50 mr-3 img-circle">
+                  <img src="{{asset('template/dist/img/profil.png')}}" alt="User Avatar" class="img-size-50 mr-3 img-circle">
                   <div class="media-body">
                      <h3 class="dropdown-item-title">
                         {{ Auth::user()->username }}
-                        <span class="float-right text-sm text-danger"><i class="fas fa-star"></i></span>
+                        <span class="float-right text-sm text-danger"></span>
                      </h3>
-                     <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i> {{ Auth::user()->created_at }}</p>
+                     <p class="text-sm text-muted">{{ Auth::user()->roleData->nama_role }}</p>
                   </div>
                </div>
             </a>
+            
             <div class="dropdown-divider"></div>
-            <a href="#" class="dropdown-item">
-               <!-- Message Start -->
-               <div class="media">
-                  <img src="" alt="User Avatar" class="img-size-50 img-circle mr-3">
-                  <div class="media-body">
-                     <h3 class="dropdown-item-title">
-                        John Pierce
-                        <span class="float-right text-sm text-muted"><i class="fas fa-star"></i></span>
-                     </h3>
-                     <p class="text-sm">I got your message bro</p>
-                     <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i> 4 Hours Ago</p>
-                  </div>
-               </div>
-            </a>
-            <div class="dropdown-divider"></div>
-            <a href="#" class="dropdown-item">
-               <!-- Message Start -->
-               <div class="media">
-                  <img src="" alt="User Avatar" class="img-size-50 img-circle mr-3">
-                  <div class="media-body">
-                     <h3 class="dropdown-item-title">
-                        Nora Silvester
-                        <span class="float-right text-sm text-warning"><i class="fas fa-star"></i></span>
-                     </h3>
-                     <p class="text-sm">The subject goes here</p>
-                     <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i> 4 Hours Ago</p>
-                  </div>
-               </div>
-            </a>
-            <div class="dropdown-divider"></div>
-            <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
+            <a href="#" class="dropdown-item dropdown-footer"> Keluar</a>
          </div>
       </li>
-      <li class="nav-item">
-         <a class="nav-link" data-widget="control-sidebar" data-slide="true" href="#" role="button">
-            <i class="fas fa-th-large"></i>
-         </a>
-      </li>
+      
    </ul>
-</nav>
+</nav>   

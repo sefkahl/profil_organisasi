@@ -63,6 +63,19 @@
                         <input type="number" class="form-control" name="angkatan" value="{{ old('angkatan') }}" placeholder="Contoh: 2024" min="1901" max="2155" required>
                      </div>
                      <div class="form-group col-md-6">
+                        <label> Akun Tiktok</label>
+                        <input type="url" class="form-control" name="url_tiktok" value="{{ old('url_tiktok') }}" placeholder=" https://www.tiktok.com/@username">
+                     </div>
+                     <div class="form-group col-md-6">
+                        <label> Akun Instagram</label>
+                        <input type="url" class="form-control" name="url_instagram" value="{{ old('url_instagram') }}" placeholder="https://www.instagram.com/username">
+                     </div>
+                     
+                     <div class="form-group col-md-6">
+                        <label> Akun Facebook</label>
+                        <input type="url" class="form-control" name="url_facebook" value="{{ old('url_facebook') }}" placeholder="https://www.facebook.com/username">
+                     </div>
+                     <div class="form-group col-md-6">
                         <label>Status</label>
                         <select name="status" class="form-control" required>
                            <option value="">-- Pilih Status --</option>

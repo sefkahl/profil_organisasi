@@ -76,24 +76,25 @@
                         <label>Angkatan</label>
                         <input type="number" class="form-control" name="angkatan" value="{{ old('angkatan', $pengurus->angkatan) }}" placeholder="Contoh: 2024" min="1901" max="2155" required>
                      </div>
-
                      <div class="form-group col-md-6">
+                        <label>Url Tiktok</label>
+                        <input type="url" class="form-control" name="url_tiktok" value="{{ old('url_tiktok', $pengurus->url_tiktok) }}" placeholder="https://www.tiktok.com/@username">
+                     </div>
+                     <div class="form-group col-md-6">
+                        <label>Url Instagram</label>
+                        <input type="url" class="form-control" name="url_instagram" value="{{ old('url_instagram', $pengurus->url_instagram) }}" placeholder="https://www.instagram.com/@username">
+                     </div>
+                     <div class="form-group col-md-6">
+                        <label>Url Facebook</label>
+                        <input type="url" class="form-control" name="url_facebook" value="{{ old('url_facebook', $pengurus->url_facebook) }}" placeholder="https://www.facebook.com/@username">
+                     </div>
+                       <div class="form-group col-md-6">
                         <label>Status</label>
-                        <div class="form-check">
-                           <input class="form-check-input" type="checkbox" name="status" value="Aktif" id="statusAktif"
-                              {{ old('status', $pengurus->status) == 'Aktif' ? 'checked' : '' }}>
-                           <label class="form-check-label" for="statusAktif">
-                              Aktif
-                           </label>
-                        </div>
-
-                        <div class="form-check">
-                           <input class="form-check-input" type="checkbox" name="status" value="Nonaktif" id="statusNonaktif"
-                              {{ old('status', $pengurus->status) == 'Nonaktif' ? 'checked' : '' }}>
-                           <label class="form-check-label" for="statusNonaktif">
-                              Nonaktif
-                           </label>
-                        </div>
+                        <select name="status" class="form-control" required>
+                           <option value="">-- Pilih Status --</option>
+                           <option value="Aktif" {{ old('status', $pengurus->status) == 'Aktif' ? 'selected' : '' }}> Aktif </option>
+                           <option value="Nonaktif" {{ old('status', $pengurus->status) == 'Nonaktif' ? 'selected' : '' }}> Nonaktif </option>
+                        </select>
                      </div>
                   </div>
 

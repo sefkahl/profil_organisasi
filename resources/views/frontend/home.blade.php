@@ -44,19 +44,6 @@
             </button>
         </div>
     </div>
-    <!-- Carousel End -->
-
-
-    <!-- Match Start -->
-   
-    <!-- Match End -->
-
-
-    <!-- Highlight Start -->
-   
-
-
-    <!-- About Start -->
     <div class="container-fluid py-5">
         <div class="container">
             <div class="row g-5">
@@ -72,11 +59,6 @@
             </div>
         </div>
     </div>
-    <!-- About End -->
-
-
-    <!-- Match Start -->
-  
     <div class="container-fluid py-5">
         <div class="container">
             <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
@@ -87,7 +69,7 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="team-item">
                         <div class="team-img position-relative overflow-hidden rounded-top">
-                            <img class="img-fluid w-100" src="img/team-1.jpg" alt="">
+                            <img class="img-fluid w-100" src="" alt="">
                             <div class="team-social">
                                 <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
                                 <a class="btn btn-square" href=""><i class="fab fa-x-twitter"></i></a>
@@ -103,7 +85,7 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
                     <div class="team-item">
                         <div class="team-img position-relative overflow-hidden rounded-top">
-                            <img class="img-fluid w-100" src="img/team-2.jpg" alt="">
+                            <img class="img-fluid w-100" src="" alt="">
                             <div class="team-social">
                                 <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
                                 <a class="btn btn-square" href=""><i class="fab fa-x-twitter"></i></a>
@@ -119,7 +101,7 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
                     <div class="team-item">
                         <div class="team-img position-relative overflow-hidden rounded-top">
-                        <img class="img-fluid w-100" src="img/team-3.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <div class="team-social">
                         <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
                         <a class="btn btn-square" href=""><i class="fab fa-x-twitter"></i></a>
@@ -135,7 +117,7 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
                     <div class="team-item">
                         <div class="team-img position-relative overflow-hidden rounded-top">
-                        <img class="img-fluid w-100" src="img/team-4.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <div class="team-social">
                         <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
                         <a class="btn btn-square" href=""><i class="fab fa-x-twitter"></i></a>
@@ -151,7 +133,7 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="team-item">
                         <div class="team-img position-relative overflow-hidden rounded-top">
-                        <img class="img-fluid w-100" src="img/team-5.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <div class="team-social">
                         <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
                         <a class="btn btn-square" href=""><i class="fab fa-x-twitter"></i></a>
@@ -167,7 +149,7 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
                     <div class="team-item">
                         <div class="team-img position-relative overflow-hidden rounded-top">
-                        <img class="img-fluid w-100" src="img/team-6.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <div class="team-social">
                         <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
                         <a class="btn btn-square" href=""><i class="fab fa-x-twitter"></i></a>
@@ -183,7 +165,7 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
                     <div class="team-item">
                         <div class="team-img position-relative overflow-hidden rounded-top">
-                        <img class="img-fluid w-100" src="img/team-7.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <div class="team-social">
                         <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
                         <a class="btn btn-square" href=""><i class="fab fa-x-twitter"></i></a>
@@ -199,7 +181,7 @@
                 <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
                     <div class="team-item">
                         <div class="team-img position-relative overflow-hidden rounded-top">
-                        <img class="img-fluid w-100" src="img/team-8.jpg" alt="">
+                        <img class="img-fluid w-100" src="" alt="">
                         <div class="team-social">
                         <a class="btn btn-square" href=""><i class="fab fa-facebook-f"></i></a>
                         <a class="btn btn-square" href=""><i class="fab fa-x-twitter"></i></a>
