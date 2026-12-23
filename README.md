@@ -1,4 +1,4 @@
-# 🚀 SISTEM INFORMASI 
+# 🚀SEVKA CODING
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=24&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Welcome+to+Sistem+Informasi+HMP;Organization+Management+System;Built+with+Laravel+12" alt="Typing SVG">
@@ -14,7 +14,7 @@
 
 ## ✨ About Project
 
-Website Sistem Informasi HMP merupakan aplikasi berbasis web untuk membantu pengelolaan data organisasi dan penyampaian informasi kegiatan mahasiswa.
+AYO WUJUDKAN KREATIF ANDA DALAM PEMROGRAMAN MARI KITA BELJAR SEKARANG
 
 ## ⚡ Main Features
 
